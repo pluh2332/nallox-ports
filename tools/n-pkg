@@ -1,5 +1,5 @@
 #!/bin/sh
-# n-pkg: tiny source package tool for nallox (BSD-2-Clause)
+# n-pkg: tiny source package manager wait ayo tiny thats didy sus (BSD-2-Clause)
 PORTS=${PORTS:-/usr/ports}
 CACHE=/var/cache/n-pkg
 DB=/var/db/n-pkg
