@@ -1,0 +1,10 @@
+version=2.56.1
+url=https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.gz
+sha256=fd0c0495427dc9ac445fdced8e36bb5eb6f233a14da5db3c6dfd8dcfa7f85761
+deps="zlib curl"
+gnumake=1
+build() {
+  F="prefix=/usr CC=clang NO_REGEX=NeedsStartEnd NO_RUST=1 NO_PERL=1 NO_PYTHON=1 NO_TCLTK=1 NO_GETTEXT=1 NO_EXPAT=1 NO_OPENSSL=1 NO_INSTALL_HARDLINKS=1"
+  make -j"$JOBS" $F CURL_LDFLAGS="$(curl-config --static-libs)" all
+  make $F CURL_LDFLAGS="$(curl-config --static-libs)" DESTDIR="$DESTDIR" install
+}
