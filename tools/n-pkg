@@ -1,0 +1,47 @@
+#!/bin/sh
+# n-pkg: tiny source package tool for nallox (BSD-2-Clause)
+PORTS=${PORTS:-/usr/ports}
+CACHE=/var/cache/n-pkg
+DB=/var/db/n-pkg
+die() { echo "n-pkg: $*" >&2; exit 1; }
+load() {
+  [ -f "$PORTS/$1/recipe" ] || die "no recipe for '$1'"
+  version= url= sha256= deps= gnumake=
+  . "$PORTS/$1/recipe"
+}
+add() {
+  [ -f "$DB/$1.list" ] && { echo "n-pkg: $1 is already installed"; return 0; }
+  ( load "$1"; for d in $deps; do add "$d" || exit 1; done; if [ "$gnumake" = 1 ]; then add gmake || exit 1; fi ) || return 1
+  (
+    load "$1"
+    mkdir -p "$CACHE/src" "$CACHE/build" "$DB" || exit 1
+    f="$CACHE/src/$1-${url##*/}"
+    [ -f "$f" ] || curl -fL -o "$f" "$url" || { rm -f "$f"; die "download failed: $url"; }
+    h=$(sha256sum "$f" | cut -d' ' -f1)
+    if [ -z "$sha256" ]; then
+      sed -i "s/^sha256=.*/sha256=$h/" "$PORTS/$1/recipe"
+      echo "n-pkg: recorded checksum $h for $1 (first download, not verified)"
+    elif [ "$h" != "$sha256" ]; then
+      die "checksum mismatch for $f"
+    fi
+    w="$CACHE/build/$1"
+    rm -rf "$w"; mkdir -p "$w/src" "$w/dest" || exit 1
+    tar -xf "$f" -C "$w/src" || die "unpack failed for $f"
+    cd "$w/src/$(ls "$w/src" | head -1)" || die "no source folder"
+    mk=bmake; if [ "$gnumake" = 1 ]; then mk=gmake; fi; mkdir -p "$w/bin"; ln -sf "/usr/bin/$mk" "$w/bin/make"; PATH="$w/bin:$PATH" DESTDIR="$w/dest" JOBS=$(nproc 2>/dev/null || echo 1) sh -e -c '. "$1"; build' sh "$PORTS/$1/recipe" || die "$1: build failed (see output above)"
+    (cd "$w/dest" && find . \( -type f -o -type l \) | sed 's|^\./||') > "$DB/$1.list.tmp"
+    while read x; do [ -e "/$x" ] && echo "n-pkg: warning: overwriting /$x"; done < "$DB/$1.list.tmp"
+    cp -RP "$w/dest/." / || die "install failed"
+    mv "$DB/$1.list.tmp" "$DB/$1.list"
+    rm -rf "$w"
+    echo "n-pkg: $1 $version installed"
+  )
+}
+case "$1" in
+add) [ -n "$2" ] || die "usage: n-pkg add NAME..."; shift; for p in "$@"; do add "$p" || die "$p failed"; done ;;
+remove) [ -f "$DB/$2.list" ] || die "$2 is not installed"; while read f; do rm -f "/$f"; done < "$DB/$2.list"; rm -f "$DB/$2.list"; echo "n-pkg: $2 removed" ;;
+sync) n-sync ;;
+list) ls "$DB" 2>/dev/null | sed 's/\.list$//' ;;
+search) ls "$PORTS" | grep -e "${2:-.}" ;;
+*) echo "usage: n-pkg add|remove|sync|list|search [name]" >&2; exit 1 ;;
+esac
