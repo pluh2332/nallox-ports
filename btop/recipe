@@ -1,8 +1,9 @@
 version=1.4.0
 url=https://github.com/aristocratos/btop/archive/refs/tags/v1.4.0.tar.gz
 sha256=ac0d2371bf69d5136de7e9470c6fb286cbee2e16b4c7a6d2cd48a14796e86650
-deps="gmake"
+deps=""
+gnumake=1
 build() {
-  gmake -j"$JOBS" CXX=clang++ QUIET=true LTO=false OPTFLAGS=-O2 ADDFLAGS=-DFMT_CONSTEVAL=
-  gmake install PREFIX=/usr DESTDIR="$DESTDIR"
+  make -j"$JOBS" CXX=clang++ QUIET=true LTO=false OPTFLAGS=-O2 ADDFLAGS=-DFMT_CONSTEVAL=
+  make install PREFIX=/usr DESTDIR="$DESTDIR"
 }
