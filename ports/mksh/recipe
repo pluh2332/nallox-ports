@@ -1,9 +1,0 @@
-version=R59c
-url=https://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-R59c.tgz
-sha256=
-deps=
-build() {
-  CC=cc sh ./Build.sh -r
-  mkdir -p "$DESTDIR/bin"
-  install -m 755 mksh "$DESTDIR/bin/mksh"
-}
