@@ -1,0 +1,9 @@
+version=1.33.1
+url=https://gitlab.freedesktop.org/libinput/libinput/-/archive/$version/libinput-$version.tar.gz
+sha256=53639c9cfb7b7d8f61fa9e8e15b741eae8d224e3b819d7aa9ebfd6efda1fec98
+deps="meson libevdev mtdev libudev-zero"
+build() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dlibwacom=false -Ddebug-gui=false -Dtests=false -Ddocumentation=false
+  ninja -C build
+  ninja -C build install
+}

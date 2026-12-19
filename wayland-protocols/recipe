@@ -1,0 +1,9 @@
+version=1.50
+url=https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/$version/downloads/wayland-protocols-$version.tar.xz
+sha256=4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5
+deps="wayland meson"
+build() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=false
+  ninja -C build
+  ninja -C build install
+}

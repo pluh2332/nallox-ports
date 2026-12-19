@@ -1,0 +1,9 @@
+version=3.3.3
+url=https://codeberg.org/dnkl/fcft/archive/$version.tar.gz
+sha256=b0c0f4a599f43723736c8565b8b84337c4195077f07f1bb8bb3252bb13a2306a
+deps="meson freetype fontconfig pixman tllist"
+build() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false -Ddocs=disabled -Dgrapheme-shaping=disabled -Drun-shaping=disabled -Dsvg-backend=none -Dtest-text-shaping=false
+  ninja -C build
+  ninja -C build install
+}

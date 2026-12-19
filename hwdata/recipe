@@ -1,0 +1,9 @@
+version=0.414
+url=https://github.com/vcrhonek/hwdata/archive/refs/tags/v$version.tar.gz
+sha256=553944a95d4ffedab13745a16a9fa552394f05b273b4a8318b11b0d456b23159
+deps=""
+build() {
+  install -d "$DESTDIR/usr/share/hwdata" "$DESTDIR/usr/share/pkgconfig"
+  cp pci.ids usb.ids pnp.ids "$DESTDIR/usr/share/hwdata/"
+  printf 'prefix=/usr\ndatadir=${prefix}/share\npkgdatadir=${datadir}/hwdata\n\nName: hwdata\nDescription: Hardware identification and configuration data\nVersion: %s\n' "$version" > "$DESTDIR/usr/share/pkgconfig/hwdata.pc"
+}

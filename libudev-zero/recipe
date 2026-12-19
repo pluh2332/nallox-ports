@@ -1,0 +1,19 @@
+version=1.0.5
+url=https://github.com/illiliti/libudev-zero/archive/refs/tags/$version.tar.gz
+sha256=bf4372f79ddbe6b0e266a3d2994ffac7018a7edf4f87632aecb5176565d96138
+deps=""
+build() {
+  o=
+  for f in udev udev_list udev_device udev_monitor udev_enumerate; do
+    clang -std=c99 -fPIC -O2 -D_XOPEN_SOURCE=700 '-DUSB_IDS_PATH="/usr/share/hwdata/usb.ids"' -c -o $f.o $f.c
+    o="$o $f.o"
+  done
+  clang -shared -Wl,-soname,libudev.so.1 -o libudev.so.1 $o
+  ar -rc libudev.a $o
+  sed -e 's|@prefix@|/usr|g' -e 's|@exec_prefix@|/usr|g' -e 's|@libdir@|${exec_prefix}/lib|g' -e 's|@includedir@|${prefix}/include|g' -e 's|@VERSION@|251|g' libudev.pc.in > libudev.pc
+  install -d "$DESTDIR/usr/lib/pkgconfig" "$DESTDIR/usr/include"
+  cp udev.h "$DESTDIR/usr/include/libudev.h"
+  cp libudev.so.1 libudev.a "$DESTDIR/usr/lib/"
+  ln -sf libudev.so.1 "$DESTDIR/usr/lib/libudev.so"
+  cp libudev.pc "$DESTDIR/usr/lib/pkgconfig/"
+}

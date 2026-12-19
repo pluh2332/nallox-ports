@@ -1,0 +1,9 @@
+version=2.11.0
+url=https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-$version.tar.xz
+sha256=61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
+deps=""
+build() {
+  ./configure --prefix=/usr --without-docbook --without-examples --without-tests --disable-dependency-tracking
+  make -j"$JOBS"
+  make DESTDIR="$DESTDIR" install
+}

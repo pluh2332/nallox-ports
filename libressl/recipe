@@ -1,0 +1,10 @@
+version=4.4.1
+url=https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-$version.tar.gz
+sha256=290cdf1b53c086255dc302f118b98602a444e9ae6d11e9bfdd8c9b1b60aa3a22
+deps=""
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --with-pic --disable-dependency-tracking
+  make -j"$JOBS"
+  make DESTDIR="$DESTDIR" install
+  rm -f "$DESTDIR/etc/ssl/cert.pem"
+}

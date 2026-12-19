@@ -1,0 +1,4 @@
+version=1
+url=
+sha256=
+deps="wayland wayland-protocols libxkbcommon xkeyboard-config libinput seatd wlroots"
