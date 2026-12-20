@@ -1,0 +1,10 @@
+version=7.9
+url=https://github.com/ibara/oksh/releases/download/oksh-$version/oksh-$version.tar.gz
+sha256=51b2d92515950c959dbf24f6fc33336db8c0526c2a50fee4ca598a18a6114a49
+deps=""
+build() {
+  D=$DESTDIR; unset DESTDIR
+  ./configure --prefix=/usr --enable-small
+  make -j"$JOBS"
+  make DESTDIR="$D" install
+}

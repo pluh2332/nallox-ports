@@ -1,0 +1,15 @@
+version=1.2.0
+url=https://xorg.freedesktop.org/archive/individual/lib/libxkbfile-$version.tar.xz
+sha256=7f71884e5faf56fb0e823f3848599cf9b5a9afce51c90982baeb64f635233ebf
+deps="meson util-macros xorgproto libX11"
+build() {
+  if [ -f meson.build ]; then
+    meson setup build --prefix=/usr --libdir=lib --buildtype=release
+    ninja -C build
+    ninja -C build install
+  else
+    ./configure --prefix=/usr --disable-dependency-tracking --disable-static
+    make -j"$JOBS"
+    make DESTDIR="$DESTDIR" install
+  fi
+}

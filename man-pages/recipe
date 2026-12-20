@@ -1,0 +1,10 @@
+version=6.20
+url=https://www.kernel.org/pub/linux/docs/man-pages/man-pages-$version.tar.xz
+sha256=180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f
+deps="mandoc"
+build() {
+  for d in man/man*; do
+    install -d "$DESTDIR/usr/share/$d"
+    cp "$d"/* "$DESTDIR/usr/share/$d/"
+  done
+}

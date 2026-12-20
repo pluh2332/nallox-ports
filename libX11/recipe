@@ -1,0 +1,11 @@
+version=1.8.14
+url=https://xorg.freedesktop.org/archive/individual/lib/libX11-$version.tar.xz
+sha256=bbc78c46217174655c2b32b138ad119f3ac15f50808b4d0b3a2677a4b1afc950
+deps="libxcb xtrans xorgproto util-macros"
+build() {
+  printf '#!/bin/sh\nexec clang -E -std=c99 -traditional-cpp -x c - "$@"\n' > "$PWD/cpp-raw"
+  chmod 755 "$PWD/cpp-raw"
+  RAWCPP="$PWD/cpp-raw" ./configure --prefix=/usr --disable-dependency-tracking --disable-static --disable-specs --without-xmlto --without-fop --without-xsltproc
+  make -j"$JOBS"
+  make DESTDIR="$DESTDIR" install
+}

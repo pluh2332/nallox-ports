@@ -33,6 +33,7 @@ add() {
     (cd "$w/dest" && find . \( -type f -o -type l \) | sed 's|^\./||') > "$DB/$1.list.tmp"
     while read x; do [ -e "/$x" ] && echo "n-pkg: warning: overwriting /$x"; done < "$DB/$1.list.tmp"
     cp -RP "$w/dest/." / || die "install failed"
+    if type post >/dev/null 2>&1; then post || echo "n-pkg: warning: post step failed"; fi
     mv "$DB/$1.list.tmp" "$DB/$1.list"
     rm -rf "$w"
     echo "n-pkg: $1 $version installed"

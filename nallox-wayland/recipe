@@ -1,4 +1,4 @@
 version=1
 url=
 sha256=
-deps="wayland wayland-protocols libxkbcommon xkeyboard-config libinput seatd wlroots"
+deps="xwayland xwayland wayland wayland-protocols libxkbcommon xkeyboard-config libinput seatd wlroots scenefx mesa foot fontconfig dejavu-fonts jetbrains-mono adwaita-fonts liberation-fonts"

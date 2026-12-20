@@ -1,0 +1,9 @@
+version=1.17.0
+url=https://xorg.freedesktop.org/archive/individual/lib/libxcb-$version.tar.xz
+sha256=599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55
+deps="xcb-proto libXau libXdmcp python3"
+build() {
+  ./configure --prefix=/usr --disable-dependency-tracking --disable-static --disable-devel-docs --without-doxygen
+  make -j"$JOBS"
+  make DESTDIR="$DESTDIR" install
+}

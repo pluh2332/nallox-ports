@@ -1,0 +1,8 @@
+version=2.304
+url=https://github.com/JetBrains/JetBrainsMono/archive/refs/tags/v$version.tar.gz
+sha256=d8dab5ff24fc9e345d6c7987f2746cf8df4f870561ea89c14630b8d1729fd727
+deps=""
+build() {
+  install -d "$DESTDIR/usr/share/fonts/jetbrains-mono"
+  cp fonts/ttf/*.ttf "$DESTDIR/usr/share/fonts/jetbrains-mono/"
+}
