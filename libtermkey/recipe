@@ -1,0 +1,14 @@
+version=0.22
+url=https://www.leonerd.org.uk/code/libtermkey/libtermkey-$version.tar.gz
+sha256=6945bd3c4aaa83da83d80a045c5563da4edd7d0374c62c0d35aec09eb3014600
+deps="ncurses"
+build() {
+  for f in termkey driver-csi driver-ti; do clang -O2 -fPIC -I. -c $f.c || exit 1; done
+  ar rcs libtermkey.a termkey.o driver-csi.o driver-ti.o
+  clang -shared -Wl,-soname,libtermkey.so.1 -o libtermkey.so.1 termkey.o driver-csi.o driver-ti.o -lncursesw
+  install -d "$DESTDIR/usr/lib/pkgconfig" "$DESTDIR/usr/include"
+  cp libtermkey.a libtermkey.so.1 "$DESTDIR/usr/lib/"
+  ln -sf libtermkey.so.1 "$DESTDIR/usr/lib/libtermkey.so"
+  cp termkey.h "$DESTDIR/usr/include/"
+  printf 'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\nName: termkey\nDescription: Terminal key input\nVersion: %s\nLibs: -L${libdir} -ltermkey -lncursesw\nCflags: -I${includedir}\n' "$version" > "$DESTDIR/usr/lib/pkgconfig/termkey.pc"
+}

@@ -1,0 +1,19 @@
+version=1.7.4
+url=https://github.com/rakitzis/rc/archive/refs/tags/v$version.tar.gz
+sha256=0b83f8698dd8ef44ca97b25c4748c087133f53c7fff39b6b70dab65931def8b0
+deps=""
+build() {
+  cp config.h-dist config.h
+  printf "\n#define HAVE_SETPGRP 1\n" >> config.h
+  printf '#define HAVE_DEV_FD 1\n#define HAVE_DIRENT_H 1\n#define HAVE_FIFO 1\n#define HAVE_GETGROUPS 1\n#define HAVE_INTTYPES_H 1\n#define HAVE_LIMITS_H 1\n#define HAVE_LSTAT 1\n#define HAVE_MEMORY_H 1\n#define HAVE_MKFIFO 1\n#define HAVE_POSIX_GETGROUPS 1\n#define HAVE_PROC_SELF_FD 1\n#define HAVE_RLIM_T 1\n#define HAVE_SETRLIMIT 1\n#define HAVE_SIGACTION 1\n#define HAVE_SIGSETJMP 1\n#define HAVE_STDINT_H 1\n#define HAVE_STDLIB_H 1\n#define HAVE_STRERROR 1\n#define HAVE_STRINGS_H 1\n#define HAVE_STRING_H 1\n#define HAVE_SYS_RESOURCE_H 1\n#define HAVE_SYS_STAT_H 1\n#define HAVE_SYS_TIME_H 1\n#define HAVE_SYS_TYPES_H 1\n#define HAVE_SYS_WAIT_H 1\n#define HAVE_UNISTD_H 1\n' >> config.h
+  printf '#define PACKAGE "rc"\n#define RELDATE "2020-01-01"\n#define VERSION "%s"\n#define GETGROUPS_T gid_t\n' "$version" >> config.h
+  sed -i -e '/#define setpgid(pid, pgrp)/d' -e '/#define tcgetpgrp(fd)/d' -e '/#define tcsetpgrp(fd, pgrp)/d' proto.h
+  sed -i -E -e '/^#define[[:space:]]+(NODIRENT|SVSIGS|NOCMDARG|NOLIMITS|NOSIGCLD|READLINE|NOEXECVE|NOECHO)[[:space:]]*$/d' -e 's|^#define DEFAULTPATH .*|#define DEFAULTPATH "/usr/bin", "/bin"|' config.h
+  clang -std=gnu89 -w -O2 -o mksignal mksignal.c && ./mksignal
+  clang -std=gnu89 -w -O2 -o mkstatval mkstatval.c && ./mkstatval > statval.h
+  [ -f parse.c ] || { bison -y -d parse.y && mv y.tab.c parse.c && mv y.tab.h parse.h; }
+  clang -std=gnu89 -w -O2 -I. -o rc builtins.c except.c exec.c fn.c footobar.c getopt.c glob.c glom.c hash.c heredoc.c input.c lex.c list.c main.c match.c nalloc.c open.c parse.c print.c redir.c signal.c status.c tree.c utils.c var.c wait.c walk.c which.c sigmsgs.c edit-null.c system.c execve.c
+  install -d "$DESTDIR/usr/bin" "$DESTDIR/usr/share/man/man1"
+  cp rc "$DESTDIR/usr/bin/rc"
+  cp rc.1 "$DESTDIR/usr/share/man/man1/"
+}

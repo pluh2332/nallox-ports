@@ -1,0 +1,10 @@
+version=1.1.0
+url=https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-$version.tar.gz
+sha256=4b155d67d2246c1ffa7ad7bc466c1ea899bbc40fef0257cc9c03cecbaed4352a
+deps="lua"
+build() {
+  clang -O2 -fPIC -shared -o lpeg.so lp*.c
+  install -d "$DESTDIR/usr/lib/lua/5.4" "$DESTDIR/usr/share/lua/5.4"
+  cp lpeg.so "$DESTDIR/usr/lib/lua/5.4/"
+  cp re.lua "$DESTDIR/usr/share/lua/5.4/"
+}

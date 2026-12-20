@@ -1,0 +1,24 @@
+version=5.4.8
+url=https://www.lua.org/ftp/lua-$version.tar.gz
+sha256=4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae
+deps=""
+build() {
+  sed -i 's|"/usr/local/"|"/usr/"|' src/luaconf.h
+  cd src
+  for f in *.c; do
+    case $f in lua.c|luac.c) continue;; esac
+    clang -O2 -fPIC -DLUA_USE_LINUX -c $f || exit 1
+  done
+  ar rcs liblua.a *.o
+  clang -shared -o liblua.so.5.4 *.o -lm
+  clang -O2 -DLUA_USE_LINUX -Wl,-E -o lua lua.c liblua.a -lm
+  clang -O2 -DLUA_USE_LINUX -Wl,-E -o luac luac.c liblua.a -lm
+  cd ..
+  install -d "$DESTDIR/usr/bin" "$DESTDIR/usr/lib/pkgconfig" "$DESTDIR/usr/include" "$DESTDIR/usr/lib/lua/5.4" "$DESTDIR/usr/share/lua/5.4"
+  cp src/lua src/luac "$DESTDIR/usr/bin/"
+  cp src/liblua.a src/liblua.so.5.4 "$DESTDIR/usr/lib/"
+  ln -sf liblua.so.5.4 "$DESTDIR/usr/lib/liblua.so"
+  cp src/lua.h src/luaconf.h src/lualib.h src/lauxlib.h src/lua.hpp "$DESTDIR/usr/include/"
+  printf 'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\nName: Lua\nDescription: Lua language\nVersion: %s\nLibs: -L${libdir} -llua -lm\nCflags: -I${includedir}\n' "$version" > "$DESTDIR/usr/lib/pkgconfig/lua.pc"
+  cp "$DESTDIR/usr/lib/pkgconfig/lua.pc" "$DESTDIR/usr/lib/pkgconfig/lua5.4.pc"
+}

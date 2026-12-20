@@ -1,0 +1,10 @@
+version=9.2.1563
+url=https://github.com/vim/vim/archive/refs/tags/v$version.tar.gz
+sha256=9e404c8faa78fbdce286c812ab5c39218d165ee06a744b8db7f37f776716a3d9
+deps="ncurses"
+gnumake=1
+build() {
+  ./configure --prefix=/usr --with-tlib=ncursesw --with-features=normal --disable-gui --without-x --disable-nls --disable-gpm --disable-sysmouse --disable-selinux --disable-canberra
+  make -j"$JOBS"
+  make DESTDIR="$DESTDIR" install
+}
