@@ -1,0 +1,8 @@
+version=2.015
+url=https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSerif-v$version/NotoSerif-v$version.zip
+sha256=0e9a43c8a4b94ac76f55069ed1d7385bbcaf6b99527a94deb5619e032b7e76c1
+deps="python3"
+build() {
+  install -d "$DESTDIR/usr/share/fonts/noto-serif"
+  find . -path "*/hinted/ttf/*.ttf" -exec cp {} "$DESTDIR/usr/share/fonts/noto-serif/" \;
+}

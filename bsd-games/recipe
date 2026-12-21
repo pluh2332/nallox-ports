@@ -1,0 +1,12 @@
+version=3.3
+url=https://downloads.sourceforge.net/project/bsd-games/bsd-games-$version.tar.gz
+sha256=78bfdf7f4e1f61ed42ad1209ef52520b89a583bd511e9606b8162f813078048d
+deps="ncurses"
+gnumake=1
+build() {
+  grep -q '^users:' /etc/group || echo 'users:x:100:' >> /etc/group
+  ./configure --prefix=/usr
+  make -j"$JOBS"
+  make DESTDIR="$DESTDIR" install
+}
+post() { chgrp users /var/lib/bsdgames /var/lib/bsdgames/* 2>/dev/null; chmod 664 /var/lib/bsdgames/*.scores 2>/dev/null; chmod 775 /var/lib/bsdgames; }

@@ -1,0 +1,8 @@
+version=2.015
+url=https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSansMono-v$version/NotoSansMono-v$version.zip
+sha256=0ae8a469e7a4bcd2be9c340c3327c8caeb8455bc28d708a70ec3a7a824b8d455
+deps="python3"
+build() {
+  install -d "$DESTDIR/usr/share/fonts/noto-sans-mono"
+  find . -path "*/hinted/ttf/*.ttf" -exec cp {} "$DESTDIR/usr/share/fonts/noto-sans-mono/" \;
+}

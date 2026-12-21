@@ -1,0 +1,8 @@
+version=2.015
+url=https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSans-v$version/NotoSans-v$version.zip
+sha256=0c34df072a3fa7efbb7cbf34950e1f971a4447cffe365d3a359e2d4089b958f5
+deps="python3"
+build() {
+  install -d "$DESTDIR/usr/share/fonts/noto-sans"
+  find . -path "*/hinted/ttf/*.ttf" -exec cp {} "$DESTDIR/usr/share/fonts/noto-sans/" \;
+}

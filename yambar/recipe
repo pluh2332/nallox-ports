@@ -1,0 +1,9 @@
+version=1.11.0
+url=https://codeberg.org/dnkl/yambar/archive/$version.tar.gz
+sha256=18f8fb41976206854282e1e60f8950c51f1c73629ddb5c39baa85eaa7c183e82
+deps="meson fcft tllist pixman wayland wayland-protocols libxkbcommon libyaml alsa-lib scdoc libudev-zero bison flex"
+build() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false -Dbackend-x11=disabled
+  ninja -C build
+  ninja -C build install
+}

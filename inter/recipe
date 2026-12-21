@@ -1,0 +1,8 @@
+version=4.1
+url=https://github.com/rsms/inter/releases/download/v$version/Inter-$version.zip
+sha256=9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e
+deps="python3"
+build() {
+  install -d "$DESTDIR/usr/share/fonts/inter"
+  find . \( -name '*.ttf' -o -name '*.otf' \) ! -path './web/*' ! -path './extras/*' -exec cp {} "$DESTDIR/usr/share/fonts/inter/" \;
+}
