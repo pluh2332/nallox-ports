@@ -1,0 +1,10 @@
+version=1.6.12
+url=https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/$version/pipewire-$version.tar.gz
+sha256=73dd5d5c7e67993d33de0930df5189bd5cb8883d8e3c81ab7866b1370f029eb3
+deps="meson alsa-lib libudev-zero python3"
+gnumake=1
+build() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=disabled -Dexamples=disabled -Ddocs=disabled -Ddbus=disabled -Dman=disabled
+  ninja -C build
+  ninja -C build install
+}

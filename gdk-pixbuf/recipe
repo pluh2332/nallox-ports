@@ -1,0 +1,10 @@
+version=2.44.8
+url=https://download.gnome.org/sources/gdk-pixbuf/2.44/gdk-pixbuf-$version.tar.xz
+deps="meson ninja pkgconf glib libpng libjpeg-turbo"
+build() {
+  meson setup out --prefix=/usr --libdir=lib --buildtype=release \
+    -Dglycin=disabled -Dtiff=disabled -Dintrospection=disabled \
+    -Dman=false -Dtests=false -Dinstalled_tests=false \
+    -Dgio_sniffing=false -Dbuiltin_loaders=all &&
+  ninja -C out && DESTDIR="$DESTDIR" meson install -C out
+}
