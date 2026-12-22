@@ -3,7 +3,20 @@ url=https://git.sr.ht/~kennylevinsen/seatd/archive/$version.tar.gz
 sha256=302564d54d8e28191fadfd734f2675ecb0c9e0615a58011b89ef15dfa4dbaa96
 deps="meson"
 build() {
-  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false -Dman-pages=disabled -Dexamples=disabled -Dserver=enabled -Dlibseat-logind=disabled
-  ninja -C build
-  ninja -C build install
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false -Dman-pages=disabled -Dexamples=disabled -Dserver=enabled -Dlibseat-logind=disabled &&
+  ninja -C build &&
+  ninja -C build install &&
+  mkdir -p "$DESTDIR/etc/rc.d" "$DESTDIR/etc/n/default" &&
+  cat > "$DESTDIR/etc/rc.d/seatd" <<'RC'
+#!/bin/sh
+# PROVIDE: seatd
+. /etc/rc.subr
+case "$1" in
+start)  daemon_supervise seatd /usr/bin/seatd -g seat && echo "seatd started" ;;
+stop)   daemon_stop seatd; echo "seatd stopped" ;;
+status) if daemon_running seatd; then echo "seatd: running"; else echo "seatd: not running"; fi ;;
+esac
+RC
+  chmod 755 "$DESTDIR/etc/rc.d/seatd" &&
+  ln -sf ../../rc.d/seatd "$DESTDIR/etc/n/default/seatd"
 }
