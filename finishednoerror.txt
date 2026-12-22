@@ -1,0 +1,32 @@
+# df -h /; ls /usr/lib/libunwind.so*
+mkdir -p /usr/ports/rust
+cat > /usr/ports/rust/recipe <<'EOF'
+version=1.100.1
+url=https://static.rust-lang.org/dist/rust-$version-x86_64-unknown-linux-musl.tar.xz
+deps=""
+build() {
+  sh install.sh --prefix=/usr/lib/rust --destdir="$DESTDIR" --disable-ldconfig \
+    --components=rustc,cargo,rust-std-x86_64-unknown-linux-musl &&
+  mkdir -p "$DESTDIR/usr/bin" &&
+  ln -sf libunwind.so.1 "$DESTDIR/usr/lib/libgcc_s.so.1" &&
+  ln -sf ../lib/rust/bin/rustc ../lib/rust/bin/cargo "$DESTDIR/usr/bin/"
+}
+EOF
+n-pkg add rust && rustc -V && cargo -VFilesystem      Size Used Avail Use% Mounted on
+/usr/lib/libunwind.so            /usr/lib/libunwind.so.1          /usr/lib/libunwind.so.1.0
+# # > # 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100 312.6M 100 312.6M   0      0  9.72M      0   00:32   00:32         10.39M
+n-pkg: recorded checksum cbc3c78ee08680fd0132d1cee0554e89a8f0160ca10a264c5286317538087029 for rust (first download, not verified)
+install: creating uninstall script at /var/cache/n-pkg/build/rust/dest/usr/lib/rust/lib/rustlib/uninstall.sh
+install: installing component 'rustc'
+install: installing component 'cargo'
+install: installing component 'rust-std-x86_64-unknown-linux-musl'
+
+    rust installed.
+
+n-pkg: rust 1.100.1 installed
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+#     
