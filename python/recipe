@@ -1,0 +1,8 @@
+version=3.14.6
+url=https://www.python.org/ftp/python/$version/Python-$version.tar.xz
+deps="sqlite bzip2"
+gnumake=1
+build() {
+  ./configure --prefix=/usr --without-ensurepip &&
+  make -j12 && make DESTDIR="$DESTDIR" install
+}

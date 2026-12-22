@@ -1,0 +1,11 @@
+version=24.24.0
+url=https://nodejs.org/dist/v$version/node-v$version.tar.xz
+sha256=8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd
+deps="python libatomic-stub"
+gnumake=1
+build() {
+  { echo '#include <atomic>'; cat deps/v8/src/wasm/pgo.h; } > pgo.tmp &&
+  cp pgo.tmp deps/v8/src/wasm/pgo.h &&
+  ./configure --prefix=/usr --without-npm --without-corepack &&
+  make -j12 && make DESTDIR="$DESTDIR" install
+}

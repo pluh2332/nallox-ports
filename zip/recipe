@@ -1,0 +1,6 @@
+version=30
+url=https://downloads.sourceforge.net/infozip/zip30.tar.gz
+build() {
+  make -f unix/Makefile generic CC="clang -std=gnu89" &&
+  make -f unix/Makefile install prefix="$DESTDIR/usr" MANDIR="$DESTDIR/usr/share/man/man1"
+}

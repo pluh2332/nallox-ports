@@ -1,0 +1,7 @@
+version=1.0.8
+url=https://sourceware.org/pub/bzip2/bzip2-$version.tar.gz
+build() {
+  make CC=clang CFLAGS="-O2 -fPIC -D_FILE_OFFSET_BITS=64" libbz2.a &&
+  mkdir -p "$DESTDIR/usr/lib" "$DESTDIR/usr/include" &&
+  cp libbz2.a "$DESTDIR/usr/lib/" && cp bzlib.h "$DESTDIR/usr/include/"
+}

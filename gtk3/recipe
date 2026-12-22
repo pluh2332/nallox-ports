@@ -1,0 +1,11 @@
+version=3.24.52
+url=https://download.gnome.org/sources/gtk/3.24/gtk-$version.tar.xz
+deps="meson ninja glib cairo pango gdk-pixbuf atk libepoxy libxkbcommon wayland wayland-protocols"
+build() {
+  meson setup out --prefix=/usr --libdir=lib --buildtype=release \
+    -Dx11_backend=false -Dwayland_backend=true -Dintrospection=false \
+    -Ddemos=false -Dexamples=false -Dtests=false -Dman=false \
+    -Dcolord=no -Dprint_backends=file &&
+  ninja -C out && DESTDIR="$DESTDIR" meson install -C out
+}
+post() { glib-compile-schemas /usr/share/glib-2.0/schemas; }

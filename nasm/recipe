@@ -1,0 +1,4 @@
+version=2.16.03
+url=https://www.nasm.us/pub/nasm/releasebuilds/$version/nasm-$version.tar.xz
+gnumake=1
+build() { ./configure --prefix=/usr CC="clang -std=gnu17" CC="clang -std=gnu17" && make -j12 && make DESTDIR="$DESTDIR" install; }

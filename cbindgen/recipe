@@ -1,0 +1,4 @@
+version=0.29.4
+url=https://github.com/mozilla/cbindgen/archive/refs/tags/v$version.tar.gz
+deps="rust"
+build() { cargo install --locked --path . --root "$DESTDIR/usr" && rm -f "$DESTDIR"/usr/.crates*; }

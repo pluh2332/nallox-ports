@@ -1,0 +1,3 @@
+version=1
+url=https://www.python.org/ftp/python/3.14.6/Python-3.14.6.tar.xz
+build() { mkdir -p "$DESTDIR/usr/lib" && llvm-ar rc "$DESTDIR/usr/lib/libatomic.a"; }
