@@ -3,6 +3,28 @@ url=https://archive.mozilla.org/pub/firefox/releases/$version/source/firefox-$ve
 deps="python node cbindgen nasm zip unzip rust llvm gtk3 alsa-lib"
 gnumake=1
 build() {
+  d=toolkit/components/remote
+  cat > $d/nsXRemoteClient.h <<'H'
+#pragma once
+#include "nsRemoteClient.h"
+class nsXRemoteClient : public nsRemoteClient {
+ public:
+  template <typename T> explicit nsXRemoteClient(const T&) {}
+  nsresult Init() override { return NS_ERROR_NOT_AVAILABLE; }
+  nsresult SendCommandLine(const char*, const char*, int32_t, const char**, bool) override { return NS_ERROR_NOT_AVAILABLE; }
+};
+H
+  cat > $d/nsGTKRemoteServer.h <<'H'
+#pragma once
+#include <gtk/gtk.h>
+#include "nsRemoteServer.h"
+class nsGTKRemoteServer final : public nsRemoteServer {
+ public:
+  nsresult Startup(const char*, const char*) override { return NS_ERROR_NOT_AVAILABLE; }
+  void Shutdown() override {}
+};
+H
+  sed -i -e '/"nsGTKRemoteServer.cpp",/d' -e '/"nsXRemoteClient.cpp",/d' -e '/"nsXRemoteServer.cpp",/d' $d/moz.build
   b=third_party/rust/bindgen
   sed -i 's/ctx\.resolve_type(inner)\.layout(ctx)/ctx.safe_resolve_type(inner)?.layout(ctx)/' $b/ir/ty.rs
   sed -i 's/ctx\.resolve_type(data\.ty)\.layout(ctx)/ctx.safe_resolve_type(data.ty)?.layout(ctx)/' $b/ir/comp.rs
@@ -30,7 +52,11 @@ ac_add_options --disable-updater
 ac_add_options --disable-tests
 ac_add_options --disable-debug-symbols
 CFG
-  export MOZBUILD_STATE_PATH="$PWD/mozbuild" MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none SHELL=/bin/sh
+  export CXXSTDLIB=c++ MOZBUILD_STATE_PATH="$PWD/mozbuild" MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none SHELL=/bin/sh
   { ./mach configure && ./mach build && DESTDIR="$DESTDIR" ./mach install; } > /tmp/firefox.log 2>&1 ||
     { grep -m8 -E 'error:|ERROR|\*\*\*' /tmp/firefox.log; tail -n 8 /tmp/firefox.log; false; }
+  [ -h "$DESTDIR/usr/bin/firefox" ] && rm "$DESTDIR/usr/bin/firefox" &&
+  printf '%s\n' '#!/bin/sh' 'LD_LIBRARY_PATH=/usr/lib/firefox exec /usr/lib/firefox/firefox "$@"' > "$DESTDIR/usr/bin/firefox" &&
+  chmod 755 "$DESTDIR/usr/bin/firefox"
 }
+post() { mkdir -p /usr/share/applications; printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Firefox' 'Exec=firefox %u' 'Categories=Network;WebBrowser;' > /usr/share/applications/firefox.desktop; }
