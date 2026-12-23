@@ -1,6 +1,5 @@
 version=R59c
-url=https://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-R59c.tgz
-sha256=
+url=https://mirrors.mit.edu/ubuntu/pool/universe/m/mksh/mksh_59c.orig.tar.gz
 deps=
 build() {
   CC=cc sh ./Build.sh -r

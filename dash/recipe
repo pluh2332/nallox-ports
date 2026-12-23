@@ -7,3 +7,4 @@ build() {
   make -j"$JOBS"
   make DESTDIR="$DESTDIR" install
 }
+gnumake=1

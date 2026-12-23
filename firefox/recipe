@@ -1,0 +1,36 @@
+version=153.9.0esr
+url=https://archive.mozilla.org/pub/firefox/releases/$version/source/firefox-$version.source.tar.xz
+deps="python node cbindgen nasm zip unzip rust llvm gtk3 alsa-lib"
+gnumake=1
+build() {
+  b=third_party/rust/bindgen
+  sed -i 's/ctx\.resolve_type(inner)\.layout(ctx)/ctx.safe_resolve_type(inner)?.layout(ctx)/' $b/ir/ty.rs
+  sed -i 's/ctx\.resolve_type(data\.ty)\.layout(ctx)/ctx.safe_resolve_type(data.ty)?.layout(ctx)/' $b/ir/comp.rs
+  sed -i 's/"files":{[^}]*}/"files":{}/' $b/.cargo-checksum.json
+  sed -i "s/^#pragma GCC visibility push.*//" config/gcc_hidden.h
+  cat > mozconfig <<'CFG'
+export CC=clang CXX=clang++ CXXSTDLIB=c++
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj
+ac_add_options --enable-application=browser
+ac_add_options --prefix=/usr
+ac_add_options --enable-default-toolkit=cairo-gtk3-wayland-only
+ac_add_options --enable-audio-backends=alsa
+ac_add_options --enable-linker=lld
+ac_add_options --with-libclang-path=/usr/lib/llvm/lib
+ac_add_options --without-wasm-sandboxed-libraries
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --disable-bootstrap
+ac_add_options --disable-dbus
+ac_add_options --disable-necko-wifi
+ac_add_options --disable-jemalloc
+ac_add_options --disable-webrtc
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --disable-tests
+ac_add_options --disable-debug-symbols
+CFG
+  export MOZBUILD_STATE_PATH="$PWD/mozbuild" MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none SHELL=/bin/sh
+  { ./mach configure && ./mach build && DESTDIR="$DESTDIR" ./mach install; } > /tmp/firefox.log 2>&1 ||
+    { grep -m8 -E 'error:|ERROR|\*\*\*' /tmp/firefox.log; tail -n 8 /tmp/firefox.log; false; }
+}

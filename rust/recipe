@@ -8,3 +8,4 @@ build() {
   ln -sf libunwind.so.1 "$DESTDIR/usr/lib/libgcc_s.so.1" && ln -sf libunwind.so.1 "$DESTDIR/usr/lib/libgcc_s.so" &&
   ln -sf ../lib/rust/bin/rustc ../lib/rust/bin/cargo "$DESTDIR/usr/bin/"
 }
+post() { rm -f /usr/bin/rustc; printf '%s\n' '#!/bin/sh' 'exec /usr/lib/rust/bin/rustc -C target-feature=-crt-static "$@"' > /usr/bin/rustc; chmod 755 /usr/bin/rustc; }
