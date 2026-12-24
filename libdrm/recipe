@@ -1,9 +1,9 @@
 version=2.4.134
 url=https://dri.freedesktop.org/libdrm/libdrm-$version.tar.xz
 sha256=ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95
-deps="meson"
+deps="meson libpciaccess"
 build() {
-  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dintel=disabled -Dradeon=disabled -Damdgpu=disabled -Dnouveau=disabled -Dvmwgfx=disabled -Dcairo-tests=disabled -Dman-pages=disabled -Dvalgrind=disabled -Dudev=false -Dtests=false
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dintel=enabled -Dradeon=enabled -Damdgpu=enabled -Dnouveau=disabled -Dvmwgfx=enabled -Dcairo-tests=disabled -Dman-pages=disabled -Dvalgrind=disabled -Dudev=false -Dtests=false
   ninja -C build
   ninja -C build install
 }

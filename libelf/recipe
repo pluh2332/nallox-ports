@@ -1,0 +1,8 @@
+version=v0.197
+url=https://github.com/arachsys/libelf/archive/refs/tags/$version.tar.gz
+deps="zlib"
+gnumake=1
+build() {
+  sed -i '/USE_ZSTD/d' src/config.h && sed -i 's/-lzstd//' Makefile &&
+  make CC=clang PREFIX=/usr && make CC=clang PREFIX=/usr DESTDIR="$DESTDIR" install
+}

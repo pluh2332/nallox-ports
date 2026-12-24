@@ -1,9 +1,7 @@
-version=0.19.1
-url=https://xorg.freedesktop.org/archive/individual/lib/libpciaccess-$version.tar.xz
-sha256=4fe577ca49bc019a6a7d2250ce17c1b9be50d8e3035959dd51f8c2cf900ebe49
-deps="meson hwdata"
+version=0.18.1
+url=https://www.x.org/releases/individual/lib/libpciaccess-$version.tar.xz
+deps="meson"
 build() {
-  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dpci-ids=/usr/share/hwdata
-  ninja -C build
-  ninja -C build install
+  meson setup out --prefix=/usr --libdir=lib --buildtype=release &&
+  ninja -C out && DESTDIR="$DESTDIR" meson install -C out
 }

@@ -1,0 +1,7 @@
+version=1.4.370.0
+url=https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-$version.tar.gz
+deps="cmake ninja"
+build() {
+  cmake -S . -B out -G Ninja -DCMAKE_INSTALL_PREFIX=/usr &&
+  DESTDIR="$DESTDIR" ninja -C out install
+}

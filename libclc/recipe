@@ -1,0 +1,14 @@
+version=23.1.4
+url=https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/llvm-project-$version.src.tar.xz
+deps="cmake ninja llvm spirv-llvm-translator"
+build() {
+  sed -i 's/set(LIBCLC_TARGET ${LLVM_DEFAULT_TARGET_TRIPLE})/set(LIBCLC_TARGET ${LLVM_RUNTIMES_TARGET})/' libclc/CMakeLists.txt
+  ln -sf /usr/bin/llvm-spirv /usr/lib/llvm/bin/llvm-spirv
+  for t in spirv32-unknown-unknown spirv64-unknown-unknown; do
+    CC=/usr/bin/clang cmake -S libclc -B out-$t -G Ninja -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_INSTALL_PREFIX=/usr -DLLVM_DIR=/usr/lib/llvm/lib/cmake/llvm \
+      -DLLVM_RUNTIMES_TARGET=$t -DCMAKE_CLC_COMPILER_TARGET=$t &&
+    ninja -C out-$t && DESTDIR="$DESTDIR" ninja -C out-$t install || return 1
+  done
+}
+post() { mkdir -p /usr/share/pkgconfig; printf '%s\n' 'libexecdir=/usr/share/clc/' 'Name: libclc' 'Description: OpenCL C library' 'Version: 23.1.4' > /usr/share/pkgconfig/libclc.pc; }
