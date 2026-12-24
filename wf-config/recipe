@@ -1,0 +1,7 @@
+version=0.11.0
+url=https://github.com/WayfireWM/wf-config/releases/download/v$version/wf-config-$version.tar.xz
+deps="meson ninja glm libxml2 libevdev wlroots"
+build() {
+  meson setup out --prefix=/usr --libdir=lib --buildtype=release -Dtests=disabled &&
+  ninja -C out && DESTDIR="$DESTDIR" meson install -C out
+}

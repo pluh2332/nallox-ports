@@ -1,0 +1,12 @@
+version=0.11.0
+url=https://github.com/WayfireWM/wayfire/releases/download/v$version/wayfire-$version.tar.xz
+deps="meson ninja wlroots wf-config yyjson glm cairo pango libinput libevdev libxkbcommon wayland wayland-protocols pixman libdrm libjpeg-turbo libpng libxml2"
+build() {
+  printf "#include <%s>\n" algorithm cmath cstdint cstdlib cstring functional map memory optional string utility vector > "$PWD/prelude.hpp" && export CXXFLAGS="$CXXFLAGS -include $PWD/prelude.hpp" &&
+  f=src/api/wayfire/geometry.hpp; { echo "#include <cmath>"; cat $f; } > g.tmp && cp g.tmp $f &&
+  sed -i "/subdir(.locale.)/d" meson.build &&
+  find . -name meson.build -exec sed -i "s/dependency(.openmp.[^)]*)/declare_dependency()/" {} + &&
+  meson setup out --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false \
+    -Duse_system_wfconfig=enabled -Duse_system_wlroots=enabled -Dtests=disabled &&
+  ninja -C out && DESTDIR="$DESTDIR" meson install -C out
+}
