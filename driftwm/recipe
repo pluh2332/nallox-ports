@@ -1,0 +1,7 @@
+version=0.24.0
+url=https://github.com/malbiruk/driftwm/archive/refs/tags/v$version.tar.gz
+deps="rust llvm pkgconf wayland libxkbcommon libinput seatd mesa pango cairo glib libdisplay-info pixman"
+build() {
+  cargo build --release --locked &&
+  mkdir -p "$DESTDIR/usr/bin" && cp target/release/driftwm "$DESTDIR/usr/bin/"
+}
