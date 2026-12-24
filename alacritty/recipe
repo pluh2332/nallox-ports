@@ -1,0 +1,10 @@
+version=0.17.0
+url=https://github.com/alacritty/alacritty/archive/refs/tags/v0.17.0.tar.gz
+sha256=38d6527d346cda5c6049332a1f3338a89ea66cd7981b54d4c3ce801b392496f8
+deps="rust pkgconf fontconfig freetype libxkbcommon wayland mesa"
+build() {
+  RUSTFLAGS="-C target-feature=-crt-static" cargo build --release --no-default-features --features wayland
+  install -Dm755 target/release/alacritty $DESTDIR/usr/bin/alacritty
+  mkdir -p $DESTDIR/usr/share/terminfo
+  tic -x -e alacritty,alacritty-direct -o $DESTDIR/usr/share/terminfo extra/alacritty.info
+}

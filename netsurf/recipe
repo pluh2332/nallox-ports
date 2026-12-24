@@ -1,0 +1,14 @@
+version=3.11
+url=https://download.netsurf-browser.org/netsurf/releases/source-full/netsurf-all-3.11.tar.gz
+sha256=4dea880ff3c2f698bfd62c982b259340f9abcd7f67e6c8eb2b32c61f71644b7b
+deps="pkgconf gperf flex bison perl expat libpng libjpeg-turbo curl libressl gtk3"
+gnumake=1
+build() {
+  real=$(command -v install)
+  mkdir -p nsbin
+  printf '#!/bin/sh\n[ "$1" = -C ] && shift\nexec %s "$@"\n' "$real" > nsbin/install
+  chmod +x nsbin/install
+  export PATH="$PWD/nsbin:$PATH"; sed -i "s/defined(LIBRESSL_VERSION_NUMBER) || //" netsurf/content/fetchers/about/certificate.c netsurf/content/fetchers/curl.c
+  make TARGET=gtk3 PREFIX=/usr CC="$CC" WARNFLAGS="-Wall -Wno-error" NETSURF_USE_WEBP=NO NETSURF_USE_RSVG=NO
+  make install TARGET=gtk3 PREFIX=/usr DESTDIR=$DESTDIR WARNFLAGS="-Wall -Wno-error" NETSURF_USE_WEBP=NO NETSURF_USE_RSVG=NO
+}
