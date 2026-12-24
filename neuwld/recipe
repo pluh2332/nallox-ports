@@ -1,0 +1,4 @@
+version=712fa71be579f3796b3cd500de87c736a8617dd7
+url=https://git.sr.ht/~shrub900/neuwld/archive/$version.tar.gz
+deps="meson ninja pkgconf wayland pixman libdrm fontconfig freetype"
+build() { meson setup out --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false && ninja -C out && DESTDIR="$DESTDIR" meson install -C out; }

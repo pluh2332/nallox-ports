@@ -1,0 +1,4 @@
+version=0a80f1f8a1a0792c61eb74f42933ff09b95e7215
+url=https://git.sr.ht/~shrub900/neuswc/archive/$version.tar.gz
+deps="neuwld meson ninja pkgconf wayland wayland-protocols libinput libxkbcommon pixman libdrm libxcb xcb-util-wm"
+build() { meson setup out --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false && ninja -C out && DESTDIR="$DESTDIR" meson install -C out; }
