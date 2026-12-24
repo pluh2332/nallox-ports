@@ -1,0 +1,4 @@
+version=5e6a307ec812ce6d7ecd66916cf4658afb19420e
+url=https://git.sr.ht/~dlm/mojito/archive/$version.tar.gz
+deps="neuwld wayland wayland-protocols pkgconf fontconfig"
+build() { make CC=clang PREFIX=/usr && make CC=clang PREFIX=/usr DESTDIR="$DESTDIR" install; }
