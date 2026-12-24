@@ -3,6 +3,7 @@ url=https://github.com/wlrfx/scenefx/archive/refs/tags/$version.tar.gz
 sha256=0fa8ecca0e310f813efd052624c5ed7d9153d6a0fdead5cc957d34c07f9a86c6
 deps="meson wlroots mesa pixman libdrm wayland wayland-protocols libxkbcommon"
 build() {
+  sed -i "s/static __always_inline /static inline /" include/scenefx/types/fx/clipped_region.h
   CFLAGS="-O2 -fPIC -D__always_inline=inline" meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dexamples=false -Dwerror=false
   ninja -C build
   ninja -C build install
