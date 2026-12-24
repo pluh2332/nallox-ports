@@ -1,0 +1,7 @@
+version=0.12.0
+url=https://github.com/ibireme/yyjson/archive/refs/tags/$version.tar.gz
+deps="cmake ninja"
+build() {
+  cmake -S . -B out -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON &&
+  ninja -C out && DESTDIR="$DESTDIR" ninja -C out install
+}
