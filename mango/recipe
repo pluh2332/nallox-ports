@@ -1,0 +1,7 @@
+version=0.19.20
+url=https://github.com/mangowm/mango/archive/refs/tags/$version.tar.gz
+deps="cjson cjson cjson meson ninja wlroots scenefx libinput wayland wayland-protocols libxkbcommon pango libxcb xcb-util-wm"
+build() {
+  meson setup out --prefix=/usr --libdir=lib --buildtype=release &&
+  ninja -C out && DESTDIR="$DESTDIR" meson install -C out
+}
