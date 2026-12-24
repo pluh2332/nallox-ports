@@ -1,0 +1,4 @@
+version=26.1.0
+url=https://github.com/python-attrs/attrs/archive/refs/tags/$version.tar.gz
+deps=""
+build() { d="$DESTDIR$(python3 -c 'import sysconfig;print(sysconfig.get_path("purelib"))')"; mkdir -p "$d" && cp -R src/attr src/attrs "$d/"; }

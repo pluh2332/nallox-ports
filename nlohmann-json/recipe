@@ -1,0 +1,4 @@
+version=3.12.0
+url=https://github.com/nlohmann/json/archive/refs/tags/v$version.tar.gz
+deps="cmake ninja"
+build() { cmake -S . -B out -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DJSON_BuildTests=OFF && DESTDIR="$DESTDIR" ninja -C out install; }

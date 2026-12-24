@@ -1,0 +1,4 @@
+version=3.4.0
+url=https://github.com/marzer/tomlplusplus/archive/refs/tags/v$version.tar.gz
+deps="meson ninja"
+build() { meson setup out --prefix=/usr --libdir=lib && DESTDIR="$DESTDIR" meson install -C out; }

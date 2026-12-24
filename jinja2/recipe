@@ -1,0 +1,4 @@
+version=3.1.6
+url=https://github.com/pallets/jinja/archive/refs/tags/$version.tar.gz
+deps=""
+build() { d="$DESTDIR$(python3 -c 'import sysconfig;print(sysconfig.get_path("purelib"))')"; mkdir -p "$d" && cp -R src/jinja2 "$d/"; }

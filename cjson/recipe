@@ -1,0 +1,7 @@
+version=1.7.19
+url=https://github.com/DaveGamble/cJSON/archive/refs/tags/v$version.tar.gz
+deps="cmake ninja"
+build() {
+  cmake -S . -B out -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DENABLE_CJSON_TEST=OFF -DENABLE_CUSTOM_COMPILER_FLAGS=OFF &&
+  ninja -C out && DESTDIR="$DESTDIR" ninja -C out install
+}
