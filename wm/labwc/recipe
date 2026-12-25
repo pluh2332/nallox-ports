@@ -1,0 +1,8 @@
+version=0.20.3
+url=https://github.com/labwc/labwc/archive/refs/tags/$version.tar.gz
+deps="meson ninja wlroots libxml2 cairo pango glib libpng libinput wayland wayland-protocols libxkbcommon"
+build() {
+  meson setup out --prefix=/usr --libdir=lib --buildtype=release \
+    -Dman-pages=disabled -Dsvg=disabled -Dicon=disabled -Dnls=disabled -Dxwayland=enabled &&
+  ninja -C out && DESTDIR="$DESTDIR" meson install -C out
+}

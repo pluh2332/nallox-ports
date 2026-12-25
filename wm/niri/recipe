@@ -1,0 +1,9 @@
+version=26.04
+url=https://github.com/YaLTeR/niri/archive/refs/tags/v$version.tar.gz
+deps="rust llvm pkgconf wayland libxkbcommon libinput seatd mesa pango cairo glib libdisplay-info pixman"
+build() {
+  mkdir -p pc && sed "s/^Version:.*/Version: 0.3.0/" /usr/lib/pkgconfig/libdisplay-info.pc > pc/libdisplay-info.pc && export PKG_CONFIG_PATH="$PWD/pc"
+  sed -i 's/"alacritty"/"foot"/' resources/default-config.kdl &&
+  cargo build --release --locked --no-default-features &&
+  mkdir -p "$DESTDIR/usr/bin" && cp target/release/niri "$DESTDIR/usr/bin/"
+}

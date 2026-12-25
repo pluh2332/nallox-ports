@@ -1,0 +1,5 @@
+version=f325d3ef9deb5aa6d7f6949fbb1d526f6f068b96
+url=https://git.divine.gift/adok/mouffette/archive/$version.tar.gz
+deps="wlroots scenefx wayland wayland-protocols libxkbcommon libinput pkgconf libxcb xcb-util-wm"
+gnumake=1
+build() { make PREFIX=/usr && make PREFIX=/usr DESTDIR="$DESTDIR" install; }
