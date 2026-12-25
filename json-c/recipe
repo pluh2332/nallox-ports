@@ -1,6 +1,6 @@
 version=0.18
 url=https://s3.amazonaws.com/json-c_releases/releases/json-c-$version.tar.gz
-deps="cmake ninja"
+deps="pkgconf cmake ninja"
 build() {
   cmake -S . -B out -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF -DBUILD_APPS=OFF -DDISABLE_WERROR=ON &&

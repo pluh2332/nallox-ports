@@ -1,6 +1,6 @@
 version=2.73.1
 url=https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/$version.tar.gz
-deps="cmake ninja"
+deps="pkgconf cmake ninja"
 build() {
   cmake -S . -B out -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr &&
   ninja -C out && DESTDIR="$DESTDIR" ninja -C out install &&

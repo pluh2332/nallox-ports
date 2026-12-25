@@ -1,6 +1,6 @@
 version=23.1.4
 url=https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/llvm-project-$version.src.tar.xz
-deps="cmake ninja"
+deps="pkgconf cmake ninja"
 build() {
   cmake -S llvm -B out -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \

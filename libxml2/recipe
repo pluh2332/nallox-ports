@@ -1,6 +1,6 @@
 version=2.15.4
 url=https://download.gnome.org/sources/libxml2/${version%.*}/libxml2-$version.tar.xz
-deps="cmake ninja"
+deps="pkgconf cmake ninja"
 build() {
   cmake -S . -B out -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
     -DLIBXML2_WITH_PYTHON=OFF -DLIBXML2_WITH_TESTS=OFF &&

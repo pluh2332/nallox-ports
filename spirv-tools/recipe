@@ -1,6 +1,6 @@
 version=1.4.370.0
 url=https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/vulkan-sdk-$version.tar.gz
-deps="cmake ninja python spirv-headers"
+deps="pkgconf cmake ninja python spirv-headers"
 build() {
   cmake -S . -B out -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib -DSPIRV-Headers_SOURCE_DIR=/usr -DBUILD_SHARED_LIBS=ON \

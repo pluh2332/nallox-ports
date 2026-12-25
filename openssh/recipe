@@ -1,7 +1,7 @@
 version=10.6p2
 url=https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-$version.tar.gz
 sha256=9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b
-deps="zlib libressl"
+deps="pkgconf zlib libressl"
 build() {
   ./configure --prefix=/usr --sysconfdir=/etc/ssh --with-ssl-dir=/usr --without-pam --with-privsep-path=/var/empty --disable-strip
   make -j"$JOBS"

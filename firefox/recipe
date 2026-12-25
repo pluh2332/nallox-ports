@@ -1,6 +1,6 @@
 version=153.9.0esr
 url=https://archive.mozilla.org/pub/firefox/releases/$version/source/firefox-$version.source.tar.xz
-deps="python node cbindgen nasm zip unzip rust llvm gtk3 alsa-lib"
+deps="pkgconf python node cbindgen nasm zip unzip rust llvm gtk3 alsa-lib"
 gnumake=1
 build() {
   d=toolkit/components/remote

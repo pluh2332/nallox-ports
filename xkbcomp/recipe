@@ -1,7 +1,7 @@
 version=1.5.0
 url=https://xorg.freedesktop.org/archive/individual/app/xkbcomp-$version.tar.xz
 sha256=2ac31f26600776db6d9cd79b3fcd272263faebac7eb85fb2f33c7141b8486060
-deps="meson libxkbfile libX11 util-macros"
+deps="pkgconf meson libxkbfile libX11 util-macros"
 build() {
   if [ -f meson.build ]; then
     meson setup build --prefix=/usr --libdir=lib --buildtype=release

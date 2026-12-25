@@ -1,7 +1,7 @@
 version=1.29.0
 url=https://codeberg.org/dnkl/foot/archive/$version.tar.gz
 sha256=52020beae63a66e747d8712e07d5dbf36c2133b04b7153dc53e1366f085a4e38
-deps="meson wayland wayland-protocols libxkbcommon fontconfig pixman fcft tllist ncurses"
+deps="pkgconf meson wayland wayland-protocols libxkbcommon fontconfig pixman fcft tllist ncurses"
 build() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false -Ddocs=disabled -Dgrapheme-clustering=disabled
   ninja -C build

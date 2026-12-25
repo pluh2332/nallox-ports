@@ -1,7 +1,7 @@
 version=6.8.2
 url=https://github.com/Duncaen/OpenDoas/releases/download/v$version/opendoas-$version.tar.xz
 sha256=4e98828056d6266bd8f2c93e6ecf12a63a71dbfd70a5ea99ccd4ab6d0745adf0
-deps="bison"
+deps="pkgconf bison"
 gnumake=1
 build() {
   ./configure --prefix=/usr --without-pam --with-timestamp

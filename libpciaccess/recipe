@@ -1,6 +1,6 @@
 version=0.18.1
 url=https://www.x.org/releases/individual/lib/libpciaccess-$version.tar.xz
-deps="meson"
+deps="pkgconf meson"
 build() {
   meson setup out --prefix=/usr --libdir=lib --buildtype=release &&
   ninja -C out && DESTDIR="$DESTDIR" meson install -C out

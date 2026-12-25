@@ -1,7 +1,7 @@
 version=0.9
 url=https://github.com/martanne/vis/archive/refs/tags/v$version.tar.gz
 sha256=bd37ffba5535e665c1e883c25ba5f4e3307569b6d392c60f3c7d5dedd2efcfca
-deps="lua lpeg libtermkey ncurses"
+deps="pkgconf lua lpeg libtermkey ncurses"
 gnumake=1
 build() {
   ./configure --prefix=/usr --disable-acl --disable-selinux

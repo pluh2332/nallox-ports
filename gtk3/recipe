@@ -1,6 +1,6 @@
 version=3.24.52
 url=https://download.gnome.org/sources/gtk/3.24/gtk-$version.tar.xz
-deps="meson ninja glib cairo pango gdk-pixbuf atk libepoxy libxkbcommon wayland wayland-protocols"
+deps="pkgconf meson ninja glib cairo pango gdk-pixbuf atk libepoxy libxkbcommon wayland wayland-protocols"
 build() {
   meson setup out --prefix=/usr --libdir=lib --buildtype=release \
     -Dx11_backend=false -Dwayland_backend=true -Dintrospection=false \

@@ -1,7 +1,7 @@
 version=6.24.16
 url=https://astron.com/pub/tcsh/tcsh-$version.tar.gz
 sha256=4208cf4630fb64d91d81987f854f9570a5a0e8a001a92827def37d0ed8f37364
-deps="ncurses"
+deps="pkgconf ncurses"
 build() {
   LIBS=-lncursesw ./configure --prefix=/usr
   make -j"$JOBS"

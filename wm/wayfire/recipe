@@ -1,6 +1,6 @@
 version=0.11.0
 url=https://github.com/WayfireWM/wayfire/releases/download/v$version/wayfire-$version.tar.xz
-deps="meson ninja wlroots wf-config yyjson glm cairo pango libinput libevdev libxkbcommon wayland wayland-protocols pixman libdrm libjpeg-turbo libpng libxml2"
+deps="pkgconf meson ninja wlroots wf-config yyjson glm cairo pango libinput libevdev libxkbcommon wayland wayland-protocols pixman libdrm libjpeg-turbo libpng libxml2"
 build() {
   printf "#include <%s>\n" algorithm cmath cstdint cstdlib cstring functional map memory optional string utility vector > "$PWD/prelude.hpp" && export CXXFLAGS="$CXXFLAGS -include $PWD/prelude.hpp" &&
   f=src/api/wayfire/geometry.hpp; { echo "#include <cmath>"; cat $f; } > g.tmp && cp g.tmp $f &&

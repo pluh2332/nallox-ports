@@ -1,7 +1,7 @@
 version=2.15.0
 url=https://download.savannah.gnu.org/releases/freetype/freetype-$version.tar.xz
 sha256=93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5
-deps="zlib meson"
+deps="pkgconf zlib meson"
 build() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dharfbuzz=disabled -Dpng=disabled -Dbrotli=disabled -Dbzip2=disabled -Dzlib=system
   ninja -C build

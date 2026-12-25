@@ -1,6 +1,6 @@
 version=23.1.4
 url=https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/llvm-project-$version.src.tar.xz
-deps="cmake ninja llvm spirv-llvm-translator"
+deps="pkgconf cmake ninja llvm spirv-llvm-translator"
 build() {
   sed -i 's/set(LIBCLC_TARGET ${LLVM_DEFAULT_TARGET_TRIPLE})/set(LIBCLC_TARGET ${LLVM_RUNTIMES_TARGET})/' libclc/CMakeLists.txt
   ln -sf /usr/bin/llvm-spirv /usr/lib/llvm/bin/llvm-spirv

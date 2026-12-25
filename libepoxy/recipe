@@ -1,6 +1,6 @@
 version=1.5.10
 url=https://download.gnome.org/sources/libepoxy/1.5/libepoxy-$version.tar.xz
-deps="meson ninja mesa"
+deps="pkgconf meson ninja mesa"
 build() {
   meson setup out --prefix=/usr --libdir=lib --buildtype=release \
     -Dx11=false -Dglx=no -Degl=yes -Dtests=false &&

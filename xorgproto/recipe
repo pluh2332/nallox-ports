@@ -1,7 +1,7 @@
 version=2026.1
 url=https://xorg.freedesktop.org/archive/individual/proto/xorgproto-$version.tar.xz
 sha256=f9bfe4a9ed8c8ab9d2a3b0d49797f046052dadd06b7a8b45dbffaffb137e8290
-deps="meson"
+deps="pkgconf meson"
 build() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release
   ninja -C build

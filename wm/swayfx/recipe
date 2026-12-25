@@ -1,6 +1,6 @@
 version=0.6.2
 url=https://github.com/WillPower3309/swayfx/archive/refs/tags/$version.tar.gz
-deps="meson ninja wlroots scenefx json-c cairo pango gdk-pixbuf libinput wayland wayland-protocols libxkbcommon"
+deps="pkgconf meson ninja wlroots scenefx json-c cairo pango gdk-pixbuf libinput wayland wayland-protocols libxkbcommon"
 build() {
   meson setup out --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false \
     -Dman-pages=disabled -Dtray=disabled -Ddefault-wallpaper=false \

@@ -1,7 +1,7 @@
 version=1.4.1
 url=https://git.sr.ht/~emersion/grim/archive/v$version.tar.gz
 sha256=5ed8e70fcd83a7e203e92d34dbb82a1342d3f13ad98a6b0310cc97e1a9342ded
-deps="meson wayland wayland-protocols pixman libpng libjpeg-turbo"
+deps="pkgconf meson wayland wayland-protocols pixman libpng libjpeg-turbo"
 build() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false -Dman-pages=disabled
   ninja -C build

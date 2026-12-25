@@ -1,6 +1,6 @@
 version=v1.1.0
 url=https://github.com/noctalia-dev/umbriel/archive/refs/tags/$version.tar.gz
-deps="libei libei libei meson ninja wlroots libinput wayland wayland-protocols libxkbcommon pixman libdrm libdisplay-info mesa cairo pango tomlplusplus nlohmann-json libxcb xcb-util-wm"
+deps="pkgconf libei libei libei meson ninja wlroots libinput wayland wayland-protocols libxkbcommon pixman libdrm libdisplay-info mesa cairo pango tomlplusplus nlohmann-json libxcb xcb-util-wm"
 build() {
   meson setup out --prefix=/usr --libdir=lib --buildtype=release -Djemalloc=disabled &&
   ninja -C out && DESTDIR="$DESTDIR" meson install -C out

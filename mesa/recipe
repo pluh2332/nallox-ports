@@ -1,7 +1,7 @@
 version=26.3.2
 url=https://archive.mesa3d.org/mesa-$version.tar.xz
 sha256=a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d
-deps="meson libelf llvm libclc spirv-tools spirv-llvm-translator bison flex libdrm wayland wayland-protocols expat zlib"
+deps="pkgconf meson libelf llvm libclc spirv-tools spirv-llvm-translator bison flex libdrm wayland wayland-protocols expat zlib"
 build() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dplatforms=wayland -Dgallium-drivers=iris,crocus,i915,radeonsi,r600,r300,virgl,svga,llvmpipe,softpipe -Dvulkan-drivers= -Dllvm=enabled -Dshared-llvm=enabled -Damd-use-llvm=false -Dglx=disabled -Dgbm=enabled -Degl=enabled -Dgles1=disabled -Dgles2=enabled -Dlmsensors=disabled -Dvalgrind=disabled -Dlibunwind=disabled -Dzstd=disabled -Dtools= -Dbuild-tests=false
   ninja -C build

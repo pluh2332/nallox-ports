@@ -1,7 +1,7 @@
 version=2.7.24
 url=https://github.com/westes/flex/releases/download/v$version/flex-$version.tar.gz
 sha256=d680ebfea5d955693cc0a61076962cac547403d79c041208677c4a98ffee749b
-deps="m4"
+deps="pkgconf m4"
 build() {
   M4=/usr/bin/m4 ./configure --prefix=/usr --disable-nls --disable-dependency-tracking
   make -j"$JOBS"

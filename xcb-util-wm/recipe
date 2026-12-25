@@ -1,7 +1,7 @@
 version=0.4.2
 url=https://xcb.freedesktop.org/dist/xcb-util-wm-$version.tar.xz
 sha256=62c34e21d06264687faea7edbf63632c9f04d55e72114aa4a57bb95e4f888a0b
-deps="libxcb m4"
+deps="pkgconf libxcb m4"
 gnumake=1
 build() {
   M4=/usr/bin/m4 ./configure --prefix=/usr --disable-dependency-tracking --disable-static --without-doxygen
