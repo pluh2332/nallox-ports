@@ -1,0 +1,9 @@
+version=6.0.2
+url=https://files.pythonhosted.org/packages/source/p/pyyaml/pyyaml-6.0.2.tar.gz
+sha256=
+deps="python3 "
+build() {
+  s=$DESTDIR$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+  mkdir -p $s
+  cp -R lib/yaml $s/
+}
