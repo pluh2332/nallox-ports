@@ -1,7 +1,7 @@
 version=3.14.6
 url=https://www.python.org/ftp/python/$version/Python-$version.tgz
 sha256=74d0d71d0600e477651a077101d6e62d1e2e69b8e992ba18c993dd643b7ba222
-deps="pkgconf libressl zlib"
+deps="libffi zlib sqlite expat pkgconf libressl zlib"
 gnumake=1
 build() {
   ./configure --prefix=/usr --with-ensurepip=install --disable-test-modules
