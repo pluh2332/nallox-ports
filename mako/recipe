@@ -5,5 +5,5 @@ deps="python3 markupsafe"
 build() {
   s=$DESTDIR$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
   mkdir -p $s
-  cp -R lib/mako $s/
+  cp -R mako $s/
 }
