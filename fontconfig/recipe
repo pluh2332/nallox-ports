@@ -1,7 +1,7 @@
 version=2.18.4
 url=https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/$version/fontconfig-$version.tar.xz
 sha256=95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3
-deps="pkgconf meson freetype expat"
+deps="gperf pkgconf meson freetype expat"
 build() {
   meson setup build --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libdir=lib --buildtype=release -Ddoc=disabled -Dtests=disabled -Dnls=disabled -Dcache-build=disabled -Ddefault-fonts-dirs=/usr/share/fonts
   ninja -C build
