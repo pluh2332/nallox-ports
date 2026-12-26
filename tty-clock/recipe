@@ -3,6 +3,6 @@ url=https://github.com/xorg62/tty-clock/archive/refs/tags/v2.3.tar.gz
 sha256=
 deps="pkgconf ncurses"
 build() {
-make CC="$CC"
+$CC -O2 ttyclock.c -o tty-clock -lncursesw
 install -Dm755 tty-clock $DESTDIR/usr/bin/tty-clock
 }
