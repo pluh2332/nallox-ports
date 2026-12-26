@@ -1,0 +1,9 @@
+version=8.0.1
+url=https://ffmpeg.org/releases/ffmpeg-8.0.1.tar.xz
+sha256=
+deps="pkgconf gmake nasm zlib"
+build() {
+./configure --prefix=/usr --cc=clang --cxx=clang++ --enable-shared --disable-static --disable-doc
+gmake -j$JOBS
+gmake install DESTDIR=$DESTDIR
+}

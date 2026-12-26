@@ -1,0 +1,9 @@
+version=0.41.0
+url=https://github.com/mpv-player/mpv/archive/refs/tags/v0.41.0.tar.gz
+sha256=
+deps="pkgconf meson ffmpeg libplacebo libass wayland wayland-protocols libxkbcommon pipewire"
+build() {
+meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dgl=disabled -Dvulkan=disabled -Dlua=disabled
+meson compile -C b
+DESTDIR=$DESTDIR meson install -C b
+}

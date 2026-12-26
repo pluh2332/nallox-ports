@@ -1,0 +1,9 @@
+version=0.2.1
+url=https://git.sr.ht/~emersion/basu/refs/download/v0.2.1/basu-0.2.1.tar.gz
+sha256=
+deps="pkgconf meson gperf python3"
+build() {
+meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dlibcap=disabled -Daudit=disabled
+meson compile -C b
+DESTDIR=$DESTDIR meson install -C b
+}

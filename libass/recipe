@@ -1,0 +1,9 @@
+version=0.17.4
+url=https://github.com/libass/libass/releases/download/0.17.4/libass-0.17.4.tar.xz
+sha256=
+deps="pkgconf nasm fribidi harfbuzz freetype fontconfig"
+build() {
+./configure --prefix=/usr 
+make
+make install DESTDIR=$DESTDIR
+}
