@@ -3,7 +3,14 @@ url=https://git.sr.ht/~emersion/basu/refs/download/v0.2.1/basu-0.2.1.tar.gz
 sha256=
 deps="pkgconf meson gperf python3"
 build() {
-meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dlibcap=disabled -Daudit=disabled
-meson compile -C b
-DESTDIR=$DESTDIR meson install -C b
+  mkdir -p tools
+  cat > tools/getent <<'END'
+#!/bin/sh
+awk -F: -v k="$2" '$1==k || $3==k {print; f=1; exit} END {exit !f}' /etc/"$1"
+END
+  chmod +x tools/getent
+  export PATH="$PWD/tools:$PATH"
+  meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dlibcap=disabled -Daudit=disabled
+  meson compile -C b
+  DESTDIR=$DESTDIR meson install -C b
 }
