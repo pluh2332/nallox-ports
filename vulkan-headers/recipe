@@ -1,0 +1,8 @@
+version=1.4.309
+url=https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.4.309.tar.gz
+sha256=
+deps="cmake"
+build() {
+  cmake -B b -DCMAKE_INSTALL_PREFIX=/usr
+  DESTDIR=$DESTDIR cmake --install b
+}

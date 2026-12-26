@@ -1,7 +1,7 @@
 version=7.351.0
 url=https://code.videolan.org/videolan/libplacebo/-/archive/v7.351.0/libplacebo-v7.351.0.tar.gz
 sha256=
-deps="jinja2 pkgconf meson python3"
+deps="vulkan-headers jinja2 pkgconf meson python3"
 build() {
 meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dvulkan=disabled -Dopengl=disabled -Ddemos=false
 meson compile -C b
