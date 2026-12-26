@@ -1,0 +1,9 @@
+version=0.3.10
+url=https://www.x.org/releases/individual/lib/xcb-util-renderutil-0.3.10.tar.xz
+sha256=
+deps="pkgconf xorgproto libxcb "
+build() {
+./configure --prefix=/usr
+make
+make install DESTDIR=$DESTDIR
+}

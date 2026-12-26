@@ -1,0 +1,9 @@
+version=1.9.1
+url=https://github.com/swaywm/swayidle/releases/download/v1.9.1/swayidle-1.9.1.tar.gz
+sha256=
+deps="pkgconf meson wayland wayland-protocols"
+build() {
+meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dman-pages=disabled -Dlogind=disabled
+meson compile -C b
+DESTDIR=$DESTDIR meson install -C b
+}

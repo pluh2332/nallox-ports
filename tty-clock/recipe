@@ -1,0 +1,8 @@
+version=2.3
+url=https://github.com/xorg62/tty-clock/archive/refs/tags/v2.3.tar.gz
+sha256=
+deps="pkgconf ncurses"
+build() {
+make CC="$CC"
+install -Dm755 tty-clock $DESTDIR/usr/bin/tty-clock
+}

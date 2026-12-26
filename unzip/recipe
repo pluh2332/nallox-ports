@@ -1,6 +1,9 @@
-version=60
-url=https://downloads.sourceforge.net/infozip/unzip60.tar.gz
+version=3.8.2
+url=https://github.com/libarchive/libarchive/releases/download/v3.8.2/libarchive-3.8.2.tar.xz
+sha256=
+deps="cmake pkgconf zlib"
 build() {
-  make -f unix/Makefile generic CC="clang -std=gnu89" &&
-  make -f unix/Makefile install prefix="$DESTDIR/usr" MANDIR="$DESTDIR/usr/share/man/man1"
+cmake -B b -DENABLE_TEST=OFF
+cmake --build b --target bsdunzip
+install -Dm755 b/bin/bsdunzip $DESTDIR/usr/bin/unzip
 }

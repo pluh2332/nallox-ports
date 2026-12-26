@@ -1,0 +1,9 @@
+version=1.5.3
+url=https://hg.sr.ht/~scoopta/wofi/archive/v1.5.3.tar.gz
+sha256=
+deps="pkgconf meson wayland wayland-protocols gtk3"
+build() {
+meson setup b --prefix=/usr --libdir=lib --buildtype=release 
+meson compile -C b
+DESTDIR=$DESTDIR meson install -C b
+}

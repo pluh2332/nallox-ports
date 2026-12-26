@@ -1,0 +1,9 @@
+version=1.2.2
+url=https://github.com/swaywm/swaybg/releases/download/v1.2.2/swaybg-1.2.2.tar.gz
+sha256=
+deps="pkgconf meson wayland wayland-protocols cairo gdk-pixbuf"
+build() {
+meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dman-pages=disabled
+meson compile -C b
+DESTDIR=$DESTDIR meson install -C b
+}

@@ -1,0 +1,8 @@
+version=0.8.3
+url=https://github.com/Supreeeme/xwayland-satellite/archive/refs/tags/v0.8.3.tar.gz
+sha256=
+deps="rust llvm pkgconf libxcb xcb-util-cursor xwayland"
+build() {
+RUSTFLAGS="-C target-feature=-crt-static" cargo build --release
+install -Dm755 target/release/xwayland-satellite $DESTDIR/usr/bin/xwayland-satellite
+}

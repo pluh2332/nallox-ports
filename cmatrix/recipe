@@ -1,0 +1,9 @@
+version=2.0
+url=https://github.com/abishekvashok/cmatrix/archive/refs/tags/v2.0.tar.gz
+sha256=
+deps="cmake ncurses"
+build() {
+cmake -B b -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+cmake --build b
+install -Dm755 b/cmatrix $DESTDIR/usr/bin/cmatrix
+}

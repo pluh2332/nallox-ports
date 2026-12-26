@@ -1,8 +1,9 @@
-version=2.1.2
-url=https://github.com/davatorium/rofi/releases/download/$version/rofi-$version.tar.xz
-deps="meson ninja pkgconf flex bison glib cairo pango gdk-pixbuf libxkbcommon wayland wayland-protocols"
+version=2.1.0
+url=https://github.com/davatorium/rofi/releases/download/2.1.0/rofi-2.1.0.tar.xz
+sha256=
+deps="pkgconf meson wayland wayland-protocols flex bison glib cairo pango gdk-pixbuf libxkbcommon"
 build() {
-  meson setup out --prefix=/usr --libdir=lib --buildtype=release \
-    -Dxcb=disabled -Dcheck=disabled &&
-  ninja -C out && DESTDIR="$DESTDIR" meson install -C out
+meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dxcb=disabled -Dcheck=disabled
+meson compile -C b
+DESTDIR=$DESTDIR meson install -C b
 }

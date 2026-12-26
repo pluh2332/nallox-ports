@@ -1,0 +1,9 @@
+version=0.1.5
+url=https://www.x.org/releases/individual/lib/xcb-util-cursor-0.1.5.tar.xz
+sha256=
+deps="pkgconf xorgproto libxcb xcb-util-image xcb-util-renderutil m4"
+build() {
+./configure --prefix=/usr
+make
+make install DESTDIR=$DESTDIR
+}

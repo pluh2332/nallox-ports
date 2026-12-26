@@ -1,0 +1,10 @@
+version=1.8.6
+url=https://github.com/swaywm/swaylock/releases/download/v1.8.6/swaylock-1.8.6.tar.gz
+sha256=
+deps="pkgconf meson wayland wayland-protocols libxkbcommon cairo gdk-pixbuf"
+build() {
+meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dman-pages=disabled -Dpam=disabled
+meson compile -C b
+DESTDIR=$DESTDIR meson install -C b
+}
+post() { chmod 4755 /usr/bin/swaylock; }
