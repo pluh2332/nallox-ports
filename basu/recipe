@@ -10,7 +10,7 @@ awk -F: -v k="$2" '$1==k || $3==k {print; f=1; exit} END {exit !f}' /etc/"$1"
 END
   chmod +x tools/getent
   export PATH="$PWD/tools:$PATH"
-  meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dlibcap=disabled -Daudit=disabled
+  meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dlibcap=disabled -Daudit=disabled -Dc_link_args=-Wl,--undefined-version
   meson compile -C b
   DESTDIR=$DESTDIR meson install -C b
 }
