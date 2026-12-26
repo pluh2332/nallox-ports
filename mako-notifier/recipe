@@ -3,7 +3,7 @@ url=https://github.com/emersion/mako/archive/refs/tags/v1.11.0.tar.gz
 sha256=
 deps="pkgconf meson basu dbus wayland wayland-protocols pango cairo gdk-pixbuf"
 build() {
-meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dsd-bus-provider=basu -Dman-pages=disabled
+meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dsd-bus-provider=basu -Dman-pages=disabled -Dwerror=false
 meson compile -C b
 DESTDIR=$DESTDIR meson install -C b
 }
