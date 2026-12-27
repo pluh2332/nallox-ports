@@ -1,0 +1,8 @@
+version=2.2.5
+url=https://github.com/cmatsuoka/figlet/archive/refs/tags/2.2.5.tar.gz
+sha256=
+deps=""
+build() {
+mkdir -p $DESTDIR/usr/bin
+make CC="$CC -std=gnu89" LD="$CC" prefix=/usr DESTDIR=$DESTDIR install
+}

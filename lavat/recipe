@@ -1,0 +1,8 @@
+version=3.0.0
+url=https://github.com/AngelJumbo/lavat/archive/refs/tags/v3.0.0.tar.gz
+sha256=
+deps=""
+build() {
+mkdir -p $DESTDIR/usr/bin
+$CC -O2 lavat.c -o $DESTDIR/usr/bin/lavat -lm -lpthread
+}

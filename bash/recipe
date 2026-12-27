@@ -1,0 +1,10 @@
+version=5.3
+url=https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz
+sha256=
+deps=""
+build() {
+mkdir -p $DESTDIR/usr/bin
+./configure --prefix=/usr --without-bash-malloc
+make
+make install DESTDIR=$DESTDIR
+}

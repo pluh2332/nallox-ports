@@ -1,0 +1,8 @@
+version=5.02
+url=https://github.com/mtoyoda/sl/archive/refs/tags/5.02.tar.gz
+sha256=
+deps="ncurses"
+build() {
+mkdir -p $DESTDIR/usr/bin
+$CC -O2 sl.c -o $DESTDIR/usr/bin/sl -lncursesw
+}

@@ -1,0 +1,8 @@
+version=1.5.2
+url=https://github.com/klange/nyancat/archive/refs/tags/1.5.2.tar.gz
+sha256=
+deps=""
+build() {
+mkdir -p $DESTDIR/usr/bin
+$CC -O2 src/nyancat.c -o $DESTDIR/usr/bin/nyancat
+}

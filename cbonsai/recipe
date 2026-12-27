@@ -1,0 +1,8 @@
+version=1.4.2
+url=https://gitlab.com/jallbrit/cbonsai/-/archive/v1.4.2/cbonsai-v1.4.2.tar.gz
+sha256=
+deps="ncurses"
+build() {
+mkdir -p $DESTDIR/usr/bin
+$CC -O2 cbonsai.c -o $DESTDIR/usr/bin/cbonsai -lpanelw -lncursesw
+}
