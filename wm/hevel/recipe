@@ -4,6 +4,7 @@ sha256=
 deps="pkgconf neuwld wm/neuswc wayland libinput libdrm pixman libxkbcommon foot"
 build() {
   sed -i 's/"st-wl";/"hevel-term";/' config.def.h
+sed -i "s/0xffffffea/0xff1c1440/; s/0xffddbd8c/0xff36276a/; s/0xffc99043/0xffd046d8/" config.def.h
   cp config.def.h config.h
   mkdir -p $DESTDIR/usr/bin
   $CC -O2 -std=c99 -I. $(pkg-config --cflags swc) src/*.c $(pkg-config --libs swc) -o $DESTDIR/usr/bin/hevel
