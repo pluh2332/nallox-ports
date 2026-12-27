@@ -1,9 +1,12 @@
 version=git
 url=https://git.sr.ht/~dlm/hevel/archive/HEAD.tar.gz
 sha256=
-deps="pkgconf neuwld wm/neuswc wayland libinput libdrm pixman libxkbcommon"
+deps="pkgconf neuwld wm/neuswc wayland libinput libdrm pixman libxkbcommon foot"
 build() {
-  [ -f config.h ] || cp config.def.h config.h
+  sed -i 's/"st-wl";/"hevel-term";/' config.def.h
+  cp config.def.h config.h
   mkdir -p $DESTDIR/usr/bin
   $CC -O2 -std=c99 -I. $(pkg-config --cflags swc) src/*.c $(pkg-config --libs swc) -o $DESTDIR/usr/bin/hevel
+  printf '#!/bin/sh\nexec foot --app-id=st-wl-256color\n' > $DESTDIR/usr/bin/hevel-term
+  chmod 755 $DESTDIR/usr/bin/hevel-term
 }
