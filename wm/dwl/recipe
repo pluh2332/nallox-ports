@@ -3,6 +3,7 @@ url=https://codeberg.org/dwl/dwl/archive/v$version.tar.gz
 deps="wlroots libinput wayland wayland-protocols libxkbcommon pkgconf"
 gnumake=1
 build() {
+sed -i "s/borderpx         = 1;/borderpx         = 2;/; s/0x222222ff/0x0b1726ff/; s/0x444444ff/0x1e3350ff/; s/0x005577ff/0x6b93b8ff/" config.def.h
   sed -i 's/"wmenu-run"/"fuzzel"/' config.def.h &&
   sed -i s/-Werror=strict-prototypes// Makefile config.mk && make PREFIX=/usr XWAYLAND=-DXWAYLAND XLIBS="xcb xcb-icccm" &&
   make PREFIX=/usr DESTDIR="$DESTDIR" install
