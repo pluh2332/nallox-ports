@@ -3,6 +3,7 @@ url=https://github.com/cmatsuoka/figlet/archive/refs/tags/2.2.5.tar.gz
 sha256=
 deps=""
 build() {
-mkdir -p $DESTDIR/usr/bin
-make CC="$CC -std=gnu89" LD="$CC" prefix=/usr DESTDIR=$DESTDIR install
+  mkdir -p $DESTDIR/usr/bin $DESTDIR/usr/share/figlet
+  $CC -O2 -std=gnu89 -DDEFAULTFONTDIR='"/usr/share/figlet"' -DDEFAULTFONTFILE='"standard"' figlet.c zipio.c crc.c inflate.c utf8.c -o $DESTDIR/usr/bin/figlet
+  cp fonts/*.fl? $DESTDIR/usr/share/figlet/
 }
