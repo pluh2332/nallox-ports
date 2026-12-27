@@ -1,0 +1,13 @@
+bar:
+  height: 26
+  location: top
+  background: 000000ff
+  font: monospace:pixelsize=14
+  left:
+    - label:
+        content:
+          string: {text: " nallox", foreground: 4aa8d8ff}
+  right:
+    - clock:
+        content:
+          string: {text: "{date}  {time} "}
