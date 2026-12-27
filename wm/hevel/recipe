@@ -3,6 +3,7 @@ url=https://git.sr.ht/~dlm/hevel/archive/HEAD.tar.gz
 sha256=
 deps="pkgconf neuwld wm/neuswc wayland libinput libdrm pixman libxkbcommon"
 build() {
-  make CC="$CC"
-  make install PREFIX=/usr DESTDIR=$DESTDIR
+  [ -f config.h ] || cp config.def.h config.h
+  mkdir -p $DESTDIR/usr/bin
+  $CC -O2 -std=c99 -I. $(pkg-config --cflags swc) src/*.c $(pkg-config --libs swc) -o $DESTDIR/usr/bin/hevel
 }
