@@ -1,0 +1,8 @@
+version=git
+url=https://git.sr.ht/~dlm/hevel/archive/HEAD.tar.gz
+sha256=
+deps="pkgconf neuwld wm/neuswc wayland libinput libdrm pixman libxkbcommon"
+build() {
+  make CC="$CC"
+  make install PREFIX=/usr DESTDIR=$DESTDIR
+}
