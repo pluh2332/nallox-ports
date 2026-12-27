@@ -1,0 +1,6 @@
+#!/bin/sh
+while :; do
+  m=$(awk '/MemTotal/{t=$2} /MemAvailable/{a=$2} END{printf "%d",(t-a)/1024}' /proc/meminfo)
+  echo "%{l}%{B#ffd046d8}%{F#ff1c1440}  nallox  %{B-}%{F-}%{c}$(date '+%a %d %b')%{r}%{F#ffd046d8}ram %{F-}${m}M   %{B#ff36276a}  $(date '+%H:%M')  %{B-}"
+  sleep 2
+done
