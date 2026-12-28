@@ -6,3 +6,4 @@ build() {
 mkdir -p $DESTDIR/usr/bin
 $CC -O2 sl.c -o $DESTDIR/usr/bin/sl -lncursesw
 }
+rdeps="ncurses"
