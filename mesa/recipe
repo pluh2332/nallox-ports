@@ -7,3 +7,4 @@ build() {
   ninja -C build
   ninja -C build install
 }
+rdeps="llvm libdrm libelf expat wayland"
