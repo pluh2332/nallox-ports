@@ -60,3 +60,4 @@ CFG
   chmod 755 "$DESTDIR/usr/bin/firefox"
 }
 post() { mkdir -p /usr/share/applications; printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Firefox' 'Exec=firefox %u' 'Categories=Network;WebBrowser;' > /usr/share/applications/firefox.desktop; }
+rdeps="gtk3 alsa-lib"
