@@ -7,3 +7,4 @@ meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dgl=enabled -Degl-
 meson compile -C b
 DESTDIR=$DESTDIR meson install -C b
 }
+rdeps="ffmpeg libplacebo libass wayland libxkbcommon pipewire mesa alsa-lib libdrm zlib"

@@ -8,3 +8,4 @@ build() {
   ninja -C build
   ninja -C build install
 }
+rdeps="pipewire glib lua"

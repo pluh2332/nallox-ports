@@ -7,3 +7,4 @@ build() {
 gmake -j$JOBS
 gmake install DESTDIR=$DESTDIR
 }
+rdeps="zlib alsa-lib"
