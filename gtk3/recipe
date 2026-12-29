@@ -9,3 +9,4 @@ build() {
   ninja -C out && DESTDIR="$DESTDIR" meson install -C out
 }
 post() { glib-compile-schemas /usr/share/glib-2.0/schemas; }
+rdeps="glib cairo pango harfbuzz fontconfig fribidi gdk-pixbuf atk libepoxy libxkbcommon wayland"
