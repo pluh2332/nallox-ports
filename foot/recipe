@@ -7,3 +7,4 @@ build() {
   ninja -C build
   ninja -C build install
 }
+rdeps="dejavu-fonts wayland libxkbcommon fontconfig pixman fcft tllist ncurses"

@@ -8,3 +8,4 @@ meson compile -C b
 DESTDIR=$DESTDIR meson install -C b
 }
 post() { chmod 4755 /usr/bin/swaylock; }
+rdeps="wayland libxkbcommon cairo gdk-pixbuf"

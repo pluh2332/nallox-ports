@@ -7,3 +7,4 @@ meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dman-pages=disable
 meson compile -C b
 DESTDIR=$DESTDIR meson install -C b
 }
+rdeps="wayland cairo gdk-pixbuf"

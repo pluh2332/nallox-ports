@@ -8,3 +8,4 @@ build() {
   make -j"$JOBS" $F CURL_LDFLAGS="$(curl-config --static-libs)" all
   make $F CURL_LDFLAGS="$(curl-config --static-libs)" DESTDIR="$DESTDIR" install
 }
+rdeps="zlib curl"

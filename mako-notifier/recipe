@@ -7,3 +7,4 @@ meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dsd-bus-provider=b
 meson compile -C b
 DESTDIR=$DESTDIR meson install -C b
 }
+rdeps="basu dbus wayland pango cairo gdk-pixbuf"

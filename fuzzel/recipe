@@ -9,3 +9,4 @@ build() {
   ninja -C build
   ninja -C build install
 }
+rdeps="fcft tllist wayland libxkbcommon pixman fontconfig"

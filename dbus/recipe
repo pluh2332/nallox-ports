@@ -7,3 +7,4 @@ build() {
   meson compile -C build
   DESTDIR=$DESTDIR meson install -C build
 }
+rdeps="expat"
