@@ -8,3 +8,4 @@ build() {
   cp lpeg.so "$DESTDIR/usr/lib/lua/5.4/"
   cp re.lua "$DESTDIR/usr/share/lua/5.4/"
 }
+rdeps="lua"

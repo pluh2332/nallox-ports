@@ -8,3 +8,4 @@ build() {
   make -j"$JOBS"
   make DESTDIR="$DESTDIR" install
 }
+rdeps="lua lpeg libtermkey ncurses"

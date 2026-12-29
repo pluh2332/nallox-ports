@@ -12,3 +12,4 @@ build() {
   cp termkey.h "$DESTDIR/usr/include/"
   printf 'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\nName: termkey\nDescription: Terminal key input\nVersion: %s\nLibs: -L${libdir} -ltermkey -lncursesw\nCflags: -I${includedir}\n' "$version" > "$DESTDIR/usr/lib/pkgconfig/termkey.pc"
 }
+rdeps="ncurses"
