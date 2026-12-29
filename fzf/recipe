@@ -1,0 +1,8 @@
+version=0.77.0
+url=https://github.com/junegunn/fzf/releases/download/v$version/fzf-$version-linux_amd64.tar.gz
+sha256=20d43040c0e5f188a0c7b24590dd77b7a8ad511dadd37407312ecbdeb7a28831
+deps=""
+build() {
+  mkdir -p "$DESTDIR/usr/bin"
+  install -m 755 fzf "$DESTDIR/usr/bin/fzf"
+}

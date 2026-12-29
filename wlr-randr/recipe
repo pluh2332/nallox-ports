@@ -1,0 +1,9 @@
+version=0.5.0
+url=https://gitlab.freedesktop.org/emersion/wlr-randr/-/archive/v$version/wlr-randr-v$version.tar.gz
+sha256=
+deps="pkgconf meson wayland"
+build() {
+  meson setup out --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false
+  ninja -C out
+  DESTDIR="$DESTDIR" ninja -C out install
+}

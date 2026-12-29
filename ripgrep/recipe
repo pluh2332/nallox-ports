@@ -1,0 +1,8 @@
+version=16.0.0
+url=https://github.com/BurntSushi/ripgrep/releases/download/$version/ripgrep-$version-x86_64-unknown-linux-musl.tar.gz
+sha256=54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0
+deps=""
+build() {
+  mkdir -p "$DESTDIR/usr/bin"
+  install -m 755 rg "$DESTDIR/usr/bin/rg"
+}

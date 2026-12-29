@@ -1,0 +1,8 @@
+version=5.3
+url=https://github.com/jarun/nnn/releases/download/v$version/nnn-musl-static-$version.x86_64.tar.gz
+sha256=ba36a4013f6bea3150e27c6ecfd550ce77abb6c90d6aa376466ec60d17ac3345
+deps=""
+build() {
+  mkdir -p "$DESTDIR/usr/bin"
+  install -m 755 nnn-musl-static "$DESTDIR/usr/bin/nnn"
+}

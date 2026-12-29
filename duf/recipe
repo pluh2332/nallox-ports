@@ -1,0 +1,8 @@
+version=0.9.1
+url=https://github.com/muesli/duf/releases/download/v$version/duf_${version}_linux_x86_64.tar.gz
+sha256=5add851e7062c5e56939abb664705e4d14fa2d06289490aff31d51f153832de7
+deps=""
+build() {
+  mkdir -p "$DESTDIR/usr/bin"
+  install -m 755 duf "$DESTDIR/usr/bin/duf"
+}

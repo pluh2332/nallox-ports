@@ -1,0 +1,9 @@
+version=2.3.0
+url=https://github.com/bugaevc/wl-clipboard/archive/refs/tags/v$version.tar.gz
+sha256=b4dc560973f0cd74e02f817ffa2fd44ba645a4f1ea94b7b9614dacc9f895f402
+deps="pkgconf meson wayland wayland-protocols"
+build() {
+  meson setup out --prefix=/usr --libdir=lib --buildtype=release -Dwerror=false
+  ninja -C out
+  DESTDIR="$DESTDIR" ninja -C out install
+}

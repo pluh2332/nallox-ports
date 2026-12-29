@@ -1,0 +1,9 @@
+version=5.9
+url=https://github.com/eradman/entr/archive/refs/tags/$version.tar.gz
+sha256=0ef2ce7db728167844a91904944cd07c7ccc6fd3041b849cad861224d106a845
+deps="pkgconf"
+build() {
+  $CC $CFLAGS -D_GNU_SOURCE -D_LINUX_PORT -DRELEASE=\"$version\" -Imissing entr.c status.c missing/kqueue_inotify.c -o entr
+  mkdir -p "$DESTDIR/usr/bin"
+  install -m 755 entr "$DESTDIR/usr/bin/entr"
+}

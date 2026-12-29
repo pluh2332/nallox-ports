@@ -1,0 +1,8 @@
+version=0.69.0
+url=https://github.com/jesseduffield/lazygit/releases/download/v$version/lazygit_${version}_linux_x86_64.tar.gz
+sha256=d4455e225c3bf0647175fec5469ba0bd0e356f165d6606c0ea7691d7d1f08108
+deps="git-base"
+build() {
+  mkdir -p "$DESTDIR/usr/bin"
+  install -m 755 lazygit "$DESTDIR/usr/bin/lazygit"
+}

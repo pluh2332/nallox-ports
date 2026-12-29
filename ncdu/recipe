@@ -1,0 +1,8 @@
+version=2.9.2
+url=https://dev.yorhel.nl/download/ncdu-$version-linux-x86_64.tar.gz
+sha256=
+deps=""
+build() {
+  mkdir -p "$DESTDIR/usr/bin"
+  install -m 755 ncdu "$DESTDIR/usr/bin/ncdu"
+}

@@ -1,0 +1,8 @@
+version=r42
+url=https://github.com/gokcehan/lf/releases/download/$version/lf-linux-amd64.tar.gz
+sha256=c6abe6c0c11a0a4ae89754884aad67de18decc113935cbc5eaa57dc0d1850fb4
+deps=""
+build() {
+  mkdir -p "$DESTDIR/usr/bin"
+  install -m 755 lf "$DESTDIR/usr/bin/lf"
+}

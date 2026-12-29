@@ -1,0 +1,8 @@
+version=0.11.0
+url=https://github.com/ajeetdsouza/zoxide/releases/download/v$version/zoxide-$version-x86_64-unknown-linux-musl.tar.gz
+sha256=566b8401ac2bf1bb8e3c7f823fc7061624b86ad330862ba99bcebd478dce19b0
+deps=""
+build() {
+  mkdir -p "$DESTDIR/usr/bin"
+  install -m 755 zoxide "$DESTDIR/usr/bin/zoxide"
+}
