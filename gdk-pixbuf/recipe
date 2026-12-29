@@ -8,3 +8,4 @@ build() {
     -Dgio_sniffing=false -Dbuiltin_loaders=all &&
   ninja -C out && DESTDIR="$DESTDIR" meson install -C out
 }
+rdeps="glib libpng libjpeg-turbo"

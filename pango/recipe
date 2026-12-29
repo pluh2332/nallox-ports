@@ -7,3 +7,4 @@ build() {
   ninja -C build
   ninja -C build install
 }
+rdeps="glib cairo harfbuzz fontconfig freetype fribidi"
