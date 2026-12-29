@@ -7,3 +7,4 @@ meson setup b --prefix=/usr --libdir=lib --buildtype=release
 meson compile -C b
 DESTDIR=$DESTDIR meson install -C b
 }
+rdeps="wayland gtk3"

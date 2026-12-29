@@ -7,3 +7,4 @@ cmake -B b -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build b
 install -Dm755 b/cmatrix $DESTDIR/usr/bin/cmatrix
 }
+rdeps="ncurses"

@@ -5,3 +5,4 @@ build() {
   meson setup out --prefix=/usr --libdir=lib --buildtype=release -Dtests=disabled -Dliboeffis=disabled -Ddocumentation=[] &&
   ninja -C out && DESTDIR="$DESTDIR" meson install -C out
 }
+rdeps="libevdev libxkbcommon"

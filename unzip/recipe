@@ -7,3 +7,4 @@ cmake -B b -DENABLE_TEST=OFF
 cmake --build b --target bsdunzip
 install -Dm755 b/bin/bsdunzip $DESTDIR/usr/bin/unzip
 }
+rdeps="zlib"

@@ -11,3 +11,4 @@ sed -i "s/0xffffffea/0xff1c1440/; s/0xffddbd8c/0xff36276a/; s/0xffc99043/0xffd04
   printf '#!/bin/sh\nexec foot --app-id=st-wl-256color\n' > $DESTDIR/usr/bin/hevel-term
   chmod 755 $DESTDIR/usr/bin/hevel-term
 }
+rdeps="neuwld wm/neuswc wayland libinput libdrm pixman libxkbcommon foot"

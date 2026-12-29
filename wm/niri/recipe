@@ -7,3 +7,4 @@ build() {
   cargo build --release --locked --no-default-features &&
   mkdir -p "$DESTDIR/usr/bin" && cp target/release/niri "$DESTDIR/usr/bin/"
 }
+rdeps="wayland libxkbcommon libinput seatd mesa pango cairo glib libdisplay-info pixman"

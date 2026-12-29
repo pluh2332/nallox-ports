@@ -8,3 +8,4 @@ build() {
     cp "$d"/* "$DESTDIR/usr/share/$d/"
   done
 }
+rdeps="mandoc"

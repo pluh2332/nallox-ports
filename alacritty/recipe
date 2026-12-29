@@ -8,3 +8,4 @@ build() {
   mkdir -p $DESTDIR/usr/share/terminfo
   tic -x -e alacritty,alacritty-direct -o $DESTDIR/usr/share/terminfo extra/alacritty.info
 }
+rdeps="fontconfig freetype libxkbcommon wayland mesa"

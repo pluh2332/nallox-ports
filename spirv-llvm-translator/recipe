@@ -7,3 +7,4 @@ build() {
     -DLLVM_DIR=/usr/lib/llvm/lib/cmake/llvm -DLLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR=/usr &&
   ninja -C out && DESTDIR="$DESTDIR" ninja -C out install
 }
+rdeps="llvm spirv-tools"

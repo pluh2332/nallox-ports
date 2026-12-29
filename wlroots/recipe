@@ -7,3 +7,4 @@ build() {
   ninja -C build
   ninja -C build install
 }
+rdeps="libxcb xcb-util-wm xwayland mesa wayland libdrm libxkbcommon pixman libinput libudev-zero seatd libdisplay-info"

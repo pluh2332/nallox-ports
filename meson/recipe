@@ -9,3 +9,4 @@ build() {
   printf '#!/usr/bin/python3\nimport sys\nfrom mesonbuild.mesonmain import main\nsys.exit(main())\n' > "$DESTDIR/usr/bin/meson"
   chmod 755 "$DESTDIR/usr/bin/meson"
 }
+rdeps="python3 ninja"

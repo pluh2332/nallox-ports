@@ -7,3 +7,4 @@ build() {
   make
   make install DESTDIR=$DESTDIR
 }
+rdeps="libX11"

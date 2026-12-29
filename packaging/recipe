@@ -7,3 +7,4 @@ build() {
   mkdir -p $s
   cp -R src/packaging $s/
 }
+rdeps="python3"

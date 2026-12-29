@@ -13,3 +13,4 @@ build() {
     make DESTDIR="$DESTDIR" install
   fi
 }
+rdeps="libX11"

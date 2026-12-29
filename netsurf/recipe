@@ -12,3 +12,4 @@ build() {
   make TARGET=gtk3 PREFIX=/usr CC="$CC" WARNFLAGS="-Wall -Wno-error" NETSURF_USE_WEBP=NO NETSURF_USE_RSVG=NO
   make install TARGET=gtk3 PREFIX=/usr DESTDIR=$DESTDIR WARNFLAGS="-Wall -Wno-error" NETSURF_USE_WEBP=NO NETSURF_USE_RSVG=NO
 }
+rdeps="expat libpng libjpeg-turbo curl libressl gtk3"

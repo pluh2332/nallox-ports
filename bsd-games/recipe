@@ -10,3 +10,4 @@ build() {
   make DESTDIR="$DESTDIR" install
 }
 post() { chgrp users /var/lib/bsdgames /var/lib/bsdgames/* 2>/dev/null; chmod 664 /var/lib/bsdgames/*.scores 2>/dev/null; chmod 775 /var/lib/bsdgames; }
+rdeps="ncurses"

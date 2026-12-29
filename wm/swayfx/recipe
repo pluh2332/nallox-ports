@@ -7,3 +7,4 @@ build() {
     -Dbash-completions=false -Dzsh-completions=false -Dfish-completions=false &&
   ninja -C out && DESTDIR="$DESTDIR" meson install -C out
 }
+rdeps="wlroots scenefx json-c cairo pango gdk-pixbuf libinput wayland libxkbcommon"

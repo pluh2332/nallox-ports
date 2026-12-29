@@ -6,3 +6,4 @@ build() {
     -Dman-pages=disabled -Dsvg=disabled -Dicon=disabled -Dnls=disabled -Dxwayland=enabled &&
   ninja -C out && DESTDIR="$DESTDIR" meson install -C out
 }
+rdeps="wlroots libxml2 cairo pango glib libpng libinput wayland libxkbcommon"

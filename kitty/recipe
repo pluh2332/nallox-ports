@@ -9,3 +9,4 @@ build() {
   sed -i "s/pkg_config('gl', '[^']*')/[]/g" setup.py
   CFLAGS="$CFLAGS -Dlibressl_explicit_bzero=explicit_bzero" GOTOOLCHAIN=local python3 setup.py linux-package --prefix=$DESTDIR/usr --ignore-compiler-warnings
 }
+rdeps="dbus lcms2 xxhash harfbuzz zlib libpng cairo libressl fontconfig freetype libxkbcommon wayland mesa"

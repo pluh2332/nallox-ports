@@ -6,3 +6,4 @@ build() {
 mkdir -p $DESTDIR/usr/bin
 $CC -O2 cbonsai.c -o $DESTDIR/usr/bin/cbonsai -lpanelw -lncursesw
 }
+rdeps="ncurses"

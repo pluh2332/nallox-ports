@@ -9,3 +9,4 @@ build() {
   install -d "$DESTDIR/var/lib/xkb"
 }
 post() { chmod 1777 /var/lib/xkb; }
+rdeps="libXfont2 libxkbfile libxcvt libxshmfence libepoxy pixman libdrm mesa wayland xkbcomp xkeyboard-config libressl"

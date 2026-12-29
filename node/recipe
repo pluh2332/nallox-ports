@@ -9,3 +9,4 @@ build() {
   ./configure --prefix=/usr --without-npm --without-corepack &&
   make -j12 && make DESTDIR="$DESTDIR" install
 }
+rdeps="libatomic-stub"

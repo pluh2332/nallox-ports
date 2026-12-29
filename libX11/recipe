@@ -9,3 +9,4 @@ build() {
   make -j"$JOBS"
   make DESTDIR="$DESTDIR" install
 }
+rdeps="libxcb"

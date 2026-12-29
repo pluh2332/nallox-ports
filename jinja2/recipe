@@ -7,3 +7,4 @@ build() {
   mkdir -p $s
   cp -R src/jinja2 $s/
 }
+rdeps="python3 markupsafe"

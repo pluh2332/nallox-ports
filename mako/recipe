@@ -7,3 +7,4 @@ build() {
   mkdir -p $s
   cp -R mako $s/
 }
+rdeps="python3 markupsafe"

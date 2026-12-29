@@ -6,3 +6,4 @@ build() {
 RUSTFLAGS="-C target-feature=-crt-static" cargo build --release
 install -Dm755 target/release/xwayland-satellite $DESTDIR/usr/bin/xwayland-satellite
 }
+rdeps="libxcb xcb-util-cursor xwayland"

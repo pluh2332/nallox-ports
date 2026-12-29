@@ -5,3 +5,4 @@ build() {
   cargo build --release --locked &&
   mkdir -p "$DESTDIR/usr/bin" && cp target/release/driftwm "$DESTDIR/usr/bin/"
 }
+rdeps="wayland libxkbcommon libinput seatd mesa pango cairo glib libdisplay-info pixman"

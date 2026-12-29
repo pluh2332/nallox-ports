@@ -7,3 +7,4 @@ meson setup b --prefix=/usr --libdir=lib --buildtype=release -Dxcb=disabled -Dch
 meson compile -C b
 DESTDIR=$DESTDIR meson install -C b
 }
+rdeps="wayland glib cairo pango gdk-pixbuf libxkbcommon"

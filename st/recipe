@@ -7,3 +7,4 @@ build() {
   mkdir -p $DESTDIR/usr/share/terminfo
   TERMINFO=$DESTDIR/usr/share/terminfo make install PREFIX=/usr DESTDIR=$DESTDIR
 }
+rdeps="libX11 libxft fontconfig freetype"
