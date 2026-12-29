@@ -1,4 +1,4 @@
-version=2.9.2
+version=2.9.1
 url=https://dev.yorhel.nl/download/ncdu-$version-linux-x86_64.tar.gz
 sha256=
 deps=""
