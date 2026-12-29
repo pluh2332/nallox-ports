@@ -7,3 +7,4 @@ build() {
   ninja -C out
   DESTDIR="$DESTDIR" ninja -C out install
 }
+rdeps="wayland"

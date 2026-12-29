@@ -6,3 +6,4 @@ build() {
   mkdir -p "$DESTDIR/usr/bin"
   install -m 755 lazygit "$DESTDIR/usr/bin/lazygit"
 }
+rdeps="git-base"
