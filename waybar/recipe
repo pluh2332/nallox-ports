@@ -1,0 +1,6 @@
+version=20261229
+url=https://github.com/pluh2332/nallox-bin
+sha256=
+deps=""
+rdeps=""
+build() { echo "waybar is binary only: run n-pkg sync"; return 1; }
